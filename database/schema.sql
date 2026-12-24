@@ -12,12 +12,9 @@
 -- database, tables and seed data automatically on its first request
 -- (see includes/db.php). Importing this file is the documented setup.
 --
--- EXISTING DATABASE? You do NOT need to re-import this file after updating
--- the project: includes/db.php migrates your database in place on the first
--- request (adds customer_addresses, delivery columns, menu story/ingredients/
--- is_special, the reviews table and the auto-table-assignment order fields;
--- renames the "Chicken" category to "Fried Chicken" and the old order
--- statuses to the kitchen stages new/frying/packing/ready/served) without
+-- If you already have the database, do not import this file again after
+-- updating the project. includes/db.php updates the existing database
+-- when the site is opened, without
 -- deleting any orders.
 --
 -- CLEAN INSTALL: this script first drops any existing "7fc_restaurant"
