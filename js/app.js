@@ -16,9 +16,8 @@
 
    Client-side validation lives in js/validation.js and runs before every
    submission; the PHP endpoints repeat the same checks server-side.
-   All server data inserted into the page is escaped (escapeHtml) - the
-   Gemini version's unescaped innerHTML / localStorage state is NOT kept:
-   the database is the single source of truth.
+   Data from the server is escaped with escapeHtml before it is put on
+   the page. Orders and menu data come from the database.
    ========================================================================== */
 
 "use strict";
@@ -77,7 +76,7 @@ function formatPrice(amount) {
     return "EGP " + Number(amount).toFixed(2);
 }
 
-/* Dish photo URL with a cache-busting version, so replaced photos are
+/* Dish photo URL with a version number, so replaced photos are
    not hidden behind the browser cache of the old file. */
 function dishImageUrl(image) {
     var path = image || "images/menu/classic-crunch-burger.jpg";
@@ -333,14 +332,12 @@ function loadMenu() {
 }
 
 /*
- * Render menu cards with the directional white "flood panel": hovering
- * (or keyboard-focusing) a dish enlarges its photo and floods a white
- * panel out to the side - alternating flood-right / flood-left by
- * position, like the Gemini version - showing the dish's story, its
- * ingredients and "Click to add to cart". Clicking the card adds it;
- * an explicit Add button is kept for touch/accessibility. Sold-out
+ * Show the menu cards. On hover, a white panel opens beside the dish
+ * (to the right or left, depending on the card position) with the
+ * story, ingredients and "Click to add to cart". Clicking the card
+ * adds it. There is also an Add button for touch screens. Sold-out
  * dishes show a SOLD OUT badge and cannot be added. On small screens
- * the panel becomes a static block under the card (see css/style.css).
+ * the panel is shown under the card (see css/style.css).
  */
 function renderMenu(items) {
     if (items.length === 0) {

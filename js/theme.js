@@ -2,20 +2,17 @@
    7FC Restaurant Web Application - js/theme.js
    --------------------------------------------------------------------------
    Dark / light mode. This file is loaded in <head> WITHOUT defer, so it
-   runs before the body is rendered and sets data-theme on <html> first -
-   that avoids a flash of the wrong theme while keeping all JavaScript in
-   external files (no inline script block, per the XHTML separation rule).
+   runs before the body is shown and sets data-theme on <html> first,
+   so the page does not flash in the wrong theme.
 
-   Choice order: the visitor's saved choice (localStorage "7fc-theme")
-   wins; otherwise the operating-system preference
-   (prefers-color-scheme) decides. The header toggle in js/app.js calls
+   The saved choice (localStorage "7fc-theme") is used first. If there
+   is no saved choice, the device setting (prefers-color-scheme) is used. The header toggle in js/app.js calls
    window.SevenFCTheme.toggleTheme(), which flips and saves the choice.
    ========================================================================== */
 
 "use strict";
 
-/* Pure decision function (unit-checked under Node in the test suite):
-   a valid stored choice wins, else follow the OS dark preference. */
+/* Decide the theme: saved choice first, otherwise the device setting. */
 function resolveTheme(storedTheme, prefersDark) {
     if (storedTheme === "dark" || storedTheme === "light") {
         return storedTheme;

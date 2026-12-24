@@ -4,10 +4,9 @@
    CLIENT-SIDE validation (CNC111: validate with JavaScript AND on the
    server; use regular expressions; give clear, friendly messages).
 
-   Every validator is a reusable function that takes parameters and returns
-   a result object: { valid: boolean, message: string }.
-   The rules mirror includes/validation.php exactly, so both sides agree.
-   This file has no DOM dependencies, which keeps it modular and testable.
+   Each validator is a function that takes the value and returns
+   { valid: boolean, message: string }.
+   The same rules are used in includes/validation.php on the server.
    ========================================================================== */
 
 "use strict";
