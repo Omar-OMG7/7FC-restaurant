@@ -302,12 +302,9 @@ function migrate_schema(PDO $pdo, string $driver): void
             }
         }
     }
-    // Give every seeded dish its own photo. This runs on every request but
-    // only touches rows still carrying the column default (or an empty
-    // image), so it self-heals a database that was migrated before the
-    // per-dish photos existed - where every item would otherwise show the
-    // same Classic Crunch Burger photo - without overwriting a photo that
-    // staff deliberately set in the dashboard.
+    // Give every seeded dish its own photo. Only rows with the default
+    // or an empty image are changed, so a photo set by staff in the
+    // dashboard is not overwritten.
     $update = $pdo->prepare(
         "UPDATE menu_items SET image = ?
          WHERE name = ?
@@ -320,7 +317,7 @@ function migrate_schema(PDO $pdo, string $driver): void
     $pdo->exec("UPDATE menu_items SET image = 'images/menu/classic-crunch-burger.jpg'
                 WHERE image IS NULL OR image = ''");
 
-    // Category rename from the Gemini-imagined menu: Chicken -> Fried Chicken.
+    // Older databases used the category name Chicken. Rename it.
     $pdo->exec("UPDATE menu_items SET category = 'Fried Chicken' WHERE category = 'Chicken'");
 
     // Kitchen-stage rename: pending/preparing/completed -> New/Frying/Served.

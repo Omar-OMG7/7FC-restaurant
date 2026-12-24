@@ -4,9 +4,9 @@
  * ---------------------------------------------------------------------------
  * includes/delivery.php - delivery zones, fees and time estimates.
  *
- * The fee for an order is ALWAYS looked up here on the server from the
- * chosen zone name. A fee or total sent by the browser is never trusted,
- * so a customer cannot give themselves free delivery by editing the page.
+ * The delivery fee is looked up here on the server from the zone name.
+ * We do not take the fee from the browser, so a customer cannot change
+ * it by editing the page.
  * Zones are the areas around E-JUST (Borg El Arab) and Alexandria.
  */
 

@@ -4,13 +4,11 @@
  * ---------------------------------------------------------------------------
  * includes/config.php - central configuration.
  *
- * Database strategy (CNC111 requirement: PHP + a simple related database):
- *   PRIMARY  : MySQL (XAMPP / phpMyAdmin). Import database/schema.sql, or let
- *              this app create the database and tables automatically on the
- *              first request when the MySQL server is reachable.
- *   FALLBACK : SQLite file with identical tables, used automatically when no
- *              MySQL server is reachable, so the project also runs anywhere
- *              with nothing but PHP installed (php -S localhost:8000).
+ * Database:
+ *   MySQL is used first (XAMPP / phpMyAdmin). Import database/schema.sql,
+ *   or the app creates the database and tables on the first request.
+ *   If MySQL is not available, a SQLite file with the same tables is
+ *   used instead, so the project also runs with only PHP installed.
  *
  * Every value can be overridden with an environment variable, e.g.
  *   DB_DRIVER=mysql DB_HOST=localhost DB_NAME=7fc_restaurant php -S localhost:8000

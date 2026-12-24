@@ -142,7 +142,7 @@ function normalise_address(array $row): array
     ];
 }
 
-/** Kitchen stage labels shown to customers and staff (Gemini wording). */
+/** Kitchen stage names shown to customers and staff. */
 function kitchen_stage_label(string $status): string
 {
     $labels = [

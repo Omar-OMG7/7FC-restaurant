@@ -9,15 +9,15 @@
  *   1. Best fit: the smallest free table that seats the whole group.
  *   2. Large groups: two free tables combined (smallest combined seats
  *      that still fits, so big tables stay free for other groups).
- *   3. Nothing fits: no assignment - the caller rejects the order with a
- *      clear waitlist message instead of silently double-booking.
+ *   3. Nothing fits: no table is assigned and the customer gets a
+ *      waitlist message.
  *
  * A table counts as busy when staff have marked it occupied/reserved on
  * the floor plan, when a non-cancelled reservation holds it at that
  * date/time, or when another dine-in order was auto-assigned it at that
  * date/time and has not been served/cancelled yet. The same function
- * powers the live preview endpoint and the final check at order creation,
- * so the preview and the confirmed assignment always agree.
+ * is used for the preview and again when the order is placed, so both
+ * give the same table.
  */
 
 declare(strict_types=1);
