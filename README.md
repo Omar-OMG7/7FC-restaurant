@@ -361,12 +361,3 @@ visually on a labelled contact sheet — no reused crops). Sources:
 Hero/banner photography is from [Pexels](https://www.pexels.com). The
 7alteta logo (`images/logo.png`, transparent with no white sticker ring,
 and the favicons generated from it) was provided by the project team.
-
-## 7. Before submission — fill in your details
-
-- Documentation cover sheet: team member IDs and full names are filled in
-  (320250030 Omar Ahmed Abdellah; 320250056 Mohamed Hany — ordered by ID).
-  The **QR code** on page 1 links to the project materials on GitHub:
-  https://github.com/Omar-OMG7/7FC-restaurant
-- Attendance signatures are handwritten on the printed cover sheet; the
-  Teaching Assistant signs at the discussion.
