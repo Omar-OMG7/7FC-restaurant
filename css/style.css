@@ -3333,3 +3333,13 @@ input[type="number"].inline-price, input[type="text"].inline-price {
     /* Keep page content clear of the floating cart button. */
     body { padding-bottom: 84px; }
 }
+
+/* Phones: menu is one column so cards are never cut off. */
+@media (max-width: 700px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 1em;
+    }
+
+    .menu-card { min-width: 0; }
+}
