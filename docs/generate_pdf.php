@@ -444,7 +444,7 @@ function buildCover(PdfBuilder $pdf): void
     $y = $pdf->y + 6;
     $pdf->para('Submission instructions (from the official cover sheet): print one copy of '
         . 'this cover sheet and attach it to a printed copy of the project documentation. '
-        . 'Submit a CD including softcopies of all documents and the project implementation, '
+        . 'Submit a CD including soft copies of all documents and the project implementation, '
         . 'OR add the QR code below linked to the materials uploaded to GitHub. Write all '
         . 'names in English, make sure student IDs are correct, and attend the discussion on '
         . 'time in your lab session (discussions are scheduled in the last week of the fall '
@@ -907,8 +907,8 @@ function buildSections(PdfBuilder $pdf): void
         . 'board, the Menu Manager, reservations, tables and review moderation. '
         . 'The transparent 7alteta logo (no white ring) appears in the header, hero '
         . 'and footer and as the browser-tab favicon, every dish has its own '
-        . 'distinct food photograph, and a dark/light mode toggle themes every page.');
-    $pdf->para('The project was built with the exact technologies required by the course: '
+        . 'different food photo, and a dark/light mode toggle themes every page.');
+    $pdf->para('We built the project with the technologies required in the course: '
         . 'well-formed XHTML for content, an external CSS stylesheet for presentation, '
         . 'separate modular JavaScript files for behaviour, client-side and server-side '
         . 'validation with regular expressions, AJAX data interchange in both JSON and '
@@ -921,22 +921,22 @@ function buildSections(PdfBuilder $pdf): void
     $pdf->heading('s2', '2. Stakeholders');
     $pdf->table(['Stakeholder', 'Interest in the system'], [
         ['Customers', 'Browse the photo menu (hover for story/ingredients) and Today\'s Special, order for delivery, dine-in or pickup, save delivery addresses, get a table auto-assigned, track the order live, leave 0-5 star reviews, and receive clear confirmations and validation messages.'],
-        ['Delivery drivers', 'See exactly where each delivery order goes (area, street, building, floor, apartment, landmark, phone) and when it is ready to leave.'],
+        ['Delivery drivers', 'See where each delivery order goes (area, street, building, floor, apartment, landmark, phone) and when it is ready to leave.'],
         ['Restaurant staff (cashiers, kitchen, floor staff)', 'See new orders on the Kitchen Display board and advance them through the kitchen stages, confirm or cancel bookings, keep menu prices/availability/special and table status up to date, and moderate reviews.'],
         ['Restaurant manager / owner', 'Accurate revenue and order statistics, a menu that can be changed without editing code, and data that cannot be tampered with from the browser.'],
-        ['Course teaching team (CNC111)', 'A project that demonstrably applies XHTML, CSS, JavaScript, validation, AJAX (JSON/XML), PHP and a database, with organised code and documentation for the lab discussion.'],
-        ['Development team', 'Maintainable, well-organised code: separated content/presentation/behaviour, grouped folders and commented files.'],
+        ['Course teaching team (CNC111)', 'A project that uses XHTML, CSS, JavaScript, validation, AJAX (JSON/XML), PHP and a database, with organised code and documentation for the lab discussion.'],
+        ['Development team', 'Code that is easy to understand and change: HTML, CSS and JavaScript in separate files, grouped folders and comments.'],
     ], [0.32, 0.68]);
 
     /* 3. Functional requirements -------------------------------------------- */
     $pdf->heading('s3', '3. Functional Requirements');
     $pdf->table(['ID', 'Requirement'], [
-        ['FR1', 'Welcome screen and top nav (white in light mode, charcoal-maroon in dark mode) (Menu, Reviews, Track Order, Cart count, distinct "Staff Member?" entry) lead to hash-routed pages (#menu, #reviews, #track, ...) so Back/refresh behave sensibly; hero actions: Explore Menu & Order, See Guest Reviews, Project Docs & UML.'],
-        ['FR2', 'Menu filterable by category (Fried Chicken, Burgers, Sides, Drinks) and searchable; hovering/focusing a dish enlarges its photo and floods out a 250px panel with its story, "Made from: ingredients" and "Click to add to cart" (alternating direction; static panel on touch/small screens). Clicking the card or its Add button adds it; sold-out dishes show SOLD OUT and cannot be added.'],
-        ['FR3', 'Today\'s Special (staff-chosen, exactly one) with photo/story/ingredients/price and an Add Special button, loaded as XML.'],
-        ['FR4', 'Cart drawer with an Amazon-style stepper (minus becomes delete at quantity 1), toast notifications, subtotal and Proceed to Checkout.'],
-        ['FR5', 'Checkout in steps: Choose Order Type (summary + Delivery/Dine-In/Pickup choice cards), then the chosen page, then a confirmation page (success badge, order ID/type/customer/total, address or reservation + assigned table, Track Order Live / Rate Your Experience / Order More). Totals and fees computed server-side.'],
-        ['FR5a', 'Delivery zones/fees: Borg El Arab EGP 20, New Borg El Arab 25, King Mariout 35, Amreya 40, Agami 50, Alexandria (city) 60; fee looked up server-side, never trusted from the browser.'],
+        ['FR1', 'Welcome screen and top nav (white in light mode, charcoal-maroon in dark mode) (Menu, Reviews, Track Order, Cart count, "Staff Member?" button) lead to hash-routed pages (#menu, #reviews, #track, ...) so the Back button and refresh still work; hero actions: Explore Menu & Order, See Guest Reviews, Project Docs & UML.'],
+        ['FR2', 'Menu filtered by category (Fried Chicken, Burgers, Sides, Drinks) and searchable; hovering/focusing a dish enlarges its photo and opens a 250px panel beside it with its story, "Made from: ingredients" and "Click to add to cart" (opens to the right or left; shown under the card on small screens). Clicking the card or its Add button adds it; sold-out dishes show SOLD OUT and cannot be added.'],
+        ['FR3', 'Today\'s Special (chosen by staff, only one at a time) with photo/story/ingredients/price and an Add Special button, loaded as XML.'],
+        ['FR4', 'Cart drawer with an quantity buttons (minus becomes delete at quantity 1), small confirmation messages, subtotal and Proceed to Checkout.'],
+        ['FR5', 'Checkout in steps: Choose Order Type (summary + Delivery/Dine-In/Pickup options), then the chosen page, then a confirmation page (order ID/type/customer/total, address or reservation + assigned table, Track Order Live / Rate Your Experience / Order More). Totals and fees are calculated on the server.'],
+        ['FR5a', 'Delivery zones/fees: Borg El Arab EGP 20, New Borg El Arab 25, King Mariout 35, Amreya 40, Agami 50, Alexandria (city) 60; the fee is taken from the server table, not from the browser.'],
         ['FR5b', 'Saved delivery addresses (label, area, street, building, floor, apartment, landmark) against the phone; at checkout they are listed beside the form, clicking one auto-fills it (default pre-selected); customers can delete their own.'],
         ['FR6', 'Dine-in checkout asks reservation name, chairs, date and time, shows a live preview of the auto-assigned table (server AJAX) and the floor plan T01-T08 highlighting it. The server assigns the best-fit smallest free table, combines two tables for large groups, and answers Host Waitlist when nothing fits - respecting reservations/orders and table status, no silent double-booking; final assignment re-checked at order creation.'],
         ['FR7', 'Customers can also reserve a specific table for a date, time and guest count; double-booking, over-capacity and past-date reservations are rejected.'],
@@ -944,7 +944,7 @@ function buildSections(PdfBuilder $pdf): void
         ['FR9', 'Dashboard statistics: revenue, total/new/active orders, reservations, menu items, table occupancy, active delivery orders and review average/count.'],
         ['FR10', 'Kitchen Display board: live tickets with items, type and table/address, one "Mark as <next stage>" button per ticket through New -> Frying -> Packing -> Ready -> Served (delivery: Ready -> Out for Delivery -> Served), or cancel before Ready; illegal transitions rejected (409).'],
         ['FR11', 'Staff can confirm or cancel reservations; cancelling frees the table and its time slot.'],
-        ['FR12', 'Menu Manager: inline price editing, Available/Sold Out toggle, Make Special toggle (exactly one special), add/edit/delete with name, category, price, photo, description, story and ingredients (items in past orders hidden, not deleted).'],
+        ['FR12', 'Menu Manager: inline price editing, Available/Sold Out toggle, Make Special button (only one special), add/edit/delete with name, category, price, photo, description, story and ingredients (items in past orders hidden, not deleted).'],
         ['FR13', 'Staff can change table status, reflected immediately on the customer floor plan and in auto assignment.'],
         ['FR14', 'Guest reviews with star rendering and average rating; submit with a 0-5 star picker (0 allowed), name and optional comment; seeded Ahmed H. (5) and Salma M. (4).'],
         ['FR15', 'Live Order Tracker by order ID + phone (or from confirmation), kitchen-stage progress refreshed every 5 seconds without reload; wrong phone rejected.'],
@@ -958,8 +958,8 @@ function buildSections(PdfBuilder $pdf): void
         ['NFR1', 'Usability', 'Friendly inline validation messages under each field; toast confirmations; hash-routed pages with cart drawer and step-by-step checkout; labelled controls, visible focus states, keyboard-reachable hover panels.'],
         ['NFR2', 'Responsiveness + theming', 'Dark/light mode via CSS variables and a persisted header toggle (OS-preference default, applied before first render by js/theme.js). Fluid grids plus CSS media queries; flood panels become static blocks on touch/narrow screens, no horizontal scroll, reduced-motion support; adapts desktop to mobile.'],
         ['NFR3', 'Cross-browser', 'Standard XHTML/CSS/JavaScript with no framework or CDN dependency, so the site works offline and in any modern browser.'],
-        ['NFR4', 'Security', 'PDO prepared statements (SQL injection), htmlspecialchars/escapeHtml output encoding (XSS), password_hash/password_verify, hardened session cookies, server-side re-validation and server-side price calculation. Known limitation: saved addresses are keyed by phone without a customer account (coursework scope); production would add customer accounts.'],
-        ['NFR5', 'Reliability', 'Order + line items inserted in one database transaction; idempotent schema creation/seeding; JSON error responses with correct HTTP status codes.'],
+        ['NFR4', 'Security', 'PDO prepared statements (SQL injection), htmlspecialchars/escapeHtml output encoding (XSS), password_hash/password_verify, session cookies with secure settings, server-side re-validation and server-side price calculation. Known limitation: saved addresses are keyed by phone without a customer account (coursework scope); production would add customer accounts.'],
+        ['NFR5', 'Reliability', 'Order + line items inserted in one database transaction; the tables and seed data are created automatically if they do not exist; JSON error responses with correct HTTP status codes.'],
         ['NFR6', 'Maintainability', 'Separation of concerns (XHTML/CSS/JS), folders grouped by responsibility, commented and consistently named files, shared validation rules mirrored on client and server.'],
         ['NFR7', 'Portability', 'Runs on XAMPP (Apache + MySQL) as documented for the course; a double-click portable package (bundled Windows PHP runtime, SQLite data travelling with the folder) runs it on any lab PC and on a phone over the same Wi-Fi. Staff login for the demo: admin / 7fc-admin-2026 (hashed in the database).'],
         ['NFR8', 'Performance', 'AJAX updates only the needed part of the page; small JSON/XML payloads; indexed primary/foreign keys.'],
@@ -967,7 +967,7 @@ function buildSections(PdfBuilder $pdf): void
 
     /* 5. System architecture -------------------------------------------------- */
     $pdf->heading('s5', '5. System Architecture');
-    $pdf->para('The application follows a layered architecture with a strict separation '
+    $pdf->para('The application follows a layered architecture with a clear separation '
         . 'of concerns. index.html contains only XHTML content; css/style.css contains '
         . 'all presentation; js/theme.js (dark/light), js/validation.js and js/app.js contain all behaviour. The '
         . 'browser communicates with PHP endpoints under api/ using AJAX: JSON for the '
@@ -1019,7 +1019,7 @@ function buildSections(PdfBuilder $pdf): void
     diagramSequence($pdf);
     $pdf->para('Checkout shows the full stack working together: JavaScript validates '
         . 'the form (including any delivery address) with regular expressions, sends '
-        . 'JSON to api/orders.php, PHP re-validates server-side, reads authoritative '
+        . 'JSON to api/orders.php, PHP re-validates server-side, reads the '
         . 'prices from the database with prepared statements, computes the subtotal '
         . 'and delivery fee itself, re-checks auto table assignment for dine-in, '
         . 'inserts the order, its line items and any reservation rows in one '
@@ -1088,7 +1088,7 @@ function buildSections(PdfBuilder $pdf): void
 
     /* 9. AJAX design ---------------------------------------------------------- */
     $pdf->heading('s9', '9. AJAX Design: JSON and XML');
-    $pdf->para('The page never reloads after the first load. JavaScript fetch() calls '
+    $pdf->para('The page does not reload after the first load. JavaScript fetch() calls '
         . 'exchange JSON with the PHP endpoints (serialised with JSON.stringify, '
         . 'parsed with response.json()), while Today\'s Special is delivered as an XML '
         . 'document from api/special.php and parsed with DOMParser - demonstrating '
@@ -1116,7 +1116,7 @@ function buildSections(PdfBuilder $pdf): void
         ['POST api/staff/reservation-status.php', 'JSON', 'Staff only: confirm/cancel reservations, floor plan kept in sync.'],
         ['GET/POST/PUT/DELETE api/staff/menu.php', 'JSON', 'Staff only: menu management incl. story/ingredients.'],
         ['POST api/staff/menu-toggle.php', 'JSON', 'Staff only: Available / Sold Out toggle.'],
-        ['POST api/staff/menu-special.php', 'JSON', 'Staff only: Make Special (exactly one; XML reflects it).'],
+        ['POST api/staff/menu-special.php', 'JSON', 'Staff only: Make Special (only one special; the XML changes too).'],
         ['POST api/staff/menu-price.php', 'JSON', 'Staff only: inline price editing.'],
         ['DELETE api/staff/reviews.php', 'JSON', 'Staff only: delete a review (moderation).'],
         ['POST api/staff/table-status.php', 'JSON', 'Staff only: change table status (floor-plan colour).'],
@@ -1124,55 +1124,69 @@ function buildSections(PdfBuilder $pdf): void
 
     /* 10. Interface design ---------------------------------------------------- */
     $pdf->heading('s10', '10. Interface Design');
-    $pdf->para('The interface offers dark and light modes (CSS variables; header '
-        . 'toggle persisted in localStorage, OS-preference default, applied before '
-        . 'first render by js/theme.js): light is clean white/red/gold, dark is deep '
-        . 'charcoal-maroon with warm cream text; both themes were screenshot-checked '
-        . 'page by page for readable contrast. The header shows the logo plus one '
+    $pdf->para('The site has dark and light modes. The toggle in the header saves the '
+        . 'choice in localStorage, and by default it follows the device setting. '
+        . 'js/theme.js applies the theme before the page is shown. Light mode is '
+        . 'white, red and gold. Dark mode is '
+        . 'charcoal-maroon with cream text. We checked that the text is readable '
+        . 'in both themes. The header shows the logo plus one '
         . 'name (7alteta Fried Chicken, no abbreviation badge). Food photography is '
-        . 'local (images/, works offline) with a distinct photo per dish. The '
-        . 'transparent logo (no white sticker ring) is the browser-tab favicon '
-        . '(favicon.ico + PNG sizes + apple-touch-icon, cache-busted) and appears '
-        . 'in the header, hero and footer. Layout uses responsive CSS grids '
-        . 'with no horizontal scroll: the two-column menu keeps flood panels inside '
-        . 'the viewport and stacks with static story panels on narrow screens; the '
-        . 'cart is a full-height drawer. The stylesheet demonstrably uses element, '
+        . 'local (images/, works offline) with a different photo for each dish. The '
+        . 'transparent logo is also the browser-tab favicon '
+        . '(favicon.ico, PNG sizes and apple-touch-icon) and appears '
+        . 'in the header, hero and footer. The layout uses CSS grids and changes with the screen size, so there is '
+        . 'no horizontal scrolling. On narrow screens the menu cards stack and '
+        . 'the story panel is shown under the card. The cart opens as a drawer '
+        . 'from the side. The stylesheet uses element, '
         . 'class, id, descendant, child, adjacent-sibling and attribute selectors, '
         . ':hover/:focus-within flood reveal, media queries and reduced-motion '
         . 'support.');
     $pdf->bullet('Welcome page: sticky header (logo + name, Menu, Reviews, Track Order, Cart count, dark/light toggle, "Staff Member?"), photo hero with transparent logo, "FRESH - CRISPY - MADE TO ORDER", Explore Menu & Order / See Guest Reviews / Project Docs & UML actions, Customer/Staff entry cards, feature cards.');
     $pdf->bullet('Menu page: Today\'s Special banner (Add Special), category pills and search, two-column photo cards whose 250px flood panel (story, ingredients, "Click to add to cart") alternates direction on hover/focus, SOLD OUT badges, name/price/Add row; static panels on small screens.');
-    $pdf->bullet('Cart drawer with Amazon-style stepper (trash at quantity 1) and Proceed to Checkout; checkout steps with big choice cards, saved-address list beside the delivery form, floor plan + live auto-assigned-table preview for dine-in, confirmation page with success badge.');
+    $pdf->bullet('Cart drawer with quantity buttons (the minus button becomes delete at quantity 1) and Proceed to Checkout. Checkout is split into steps, with saved addresses beside the delivery form and the floor plan with the assigned table on the dine-in page.');
     $pdf->bullet('Reviews page with 0-5 star picker, average and review cards; Live Order Tracker with stage progress pills; Project Docs & UML page.');
     $pdf->bullet('Staff portal: statistic cards and tabs for Kitchen Board ("Mark as <next stage>" tickets), Menu Manager (inline price, Available/Sold Out, Make Special, add/edit form), Reservations, Tables and Reviews.');
-    $pdf->bullet('Feedback everywhere: inline field errors, form result lines, and toast confirmations for every successful action.');
+    $pdf->para('On a phone, the header buttons wrap onto two lines and the menu '
+        . 'cards take the full width of the screen. The story and ingredients '
+        . 'are shown under each dish instead of in a hover panel, because '
+        . 'phones do not have a mouse. Buttons and form fields are tall '
+        . 'enough to tap, and the cart button stays at the bottom corner of '
+        . 'the screen so it is easy to reach while scrolling the menu. The '
+        . 'checkout forms use the phone keyboard for phone numbers and dates. '
+        . 'We tested the main pages at phone widths in both light and dark '
+        . 'mode to make sure nothing is cut off and the text can be read.');
+    $pdf->bullet('Error messages under the fields and a small confirmation message when an action succeeds.');
 
     /* 11. Conclusion ---------------------------------------------------------- */
-    $pdf->para('Portable running: the portable package bundles a Windows PHP runtime; '
+    $pdf->para('Running the portable package: it includes PHP for Windows. '
         . 'double-click START-7FC-WINDOWS.bat (or start-7fc.sh / start-7fc.command), then '
-        . 'open the printed LAN address on a phone on the same Wi-Fi. START-HERE.txt gives '
-        . 'the 1-minute guide and REQUIREMENTS-CHECKLIST.md maps every CNC111 rubric item '
-        . 'to its evidence. The page links a web-app manifest (manifest.webmanifest, '
+        . 'open the printed LAN address on a phone on the same Wi-Fi. START-HERE.txt explains how to run it, and REQUIREMENTS-CHECKLIST.md shows where each CNC111 requirement '
+        . 'is done. The page links a web-app manifest (manifest.webmanifest, '
         . '192/512 icons, theme colour) for Add to Home Screen; no service worker is used, '
-        . 'deliberately, so the assessed demo never serves a stale cache. Static markup '
-        . 'validates against the XHTML 1.0 Strict DTD; phone keyboards/pickers (tel, date, '
-        . 'time, numeric) are applied at runtime by JavaScript progressive enhancement so '
-        . 'the static XHTML stays DTD-valid.');
+        . 'so the browser always loads the newest files. The HTML file is valid XHTML 1.0 Strict. JavaScript adds the phone '
+        . 'input types (tel, date, time) when the page loads, so phones show '
+        . 'the right keyboard but the file itself stays valid XHTML.');
     $pdf->heading('s11', '11. Conclusion');
-    $pdf->para('The 7FC (7alteta Fried Chicken) web application delivers a complete, '
-        . 'working restaurant system - welcome screen and hover flood menu, '
-        . 'step-by-step delivery/dine-in/pickup checkout with saved addresses and '
-        . 'auto table assignment, live order tracking, guest reviews, and a staff '
-        . 'Kitchen Display and Menu Manager - using exactly the technologies of '
-        . 'the CNC111 course: well-formed XHTML separated from external CSS, modular '
-        . 'JavaScript, dual client/server regex validation with friendly messages, '
-        . 'AJAX in both JSON and XML, PHP server-side logic with secure sessions and '
-        . 'prepared statements, and a related MySQL database. The project is organised '
-        . 'into clearly grouped, commented folders so each part can be explained '
-        . 'during the lab discussion. Future enhancements could include online payment, '
-        . 'email/SMS confirmations, and a loyalty programme, none of which would '
-        . 'require restructuring the current architecture.');
-
+    $pdf->para('Our 7FC (7alteta Fried Chicken) website has a welcome page, a menu '
+        . 'with a hover panel for each dish, checkout for delivery, dine-in and '
+        . 'pickup, saved delivery addresses, automatic table assignment, order '
+        . 'tracking, guest reviews, and staff pages for the kitchen and the menu. '
+        . 'We used the technologies from the CNC111 course: XHTML with external '
+        . 'CSS, JavaScript in separate files, validation with regular expressions '
+        . 'on the client and the server, AJAX with JSON and XML, PHP on the '
+        . 'server, and a MySQL database with related tables. The files are '
+        . 'grouped in folders so we can explain each part in the lab discussion. '
+        . 'In the future we could add online payment, email or SMS '
+        . 'confirmations, and a loyalty programme.');
+    $pdf->para('Working on this project helped us practise how the parts of a '
+        . 'website fit together: the page the user sees, the JavaScript that '
+        . 'reacts to clicks and checks the input, the PHP code on the server, '
+        . 'and the database tables behind it. The hardest parts were the '
+        . 'automatic table assignment, because the preview and the final '
+        . 'booking must give the same answer, and keeping the validation '
+        . 'rules the same in JavaScript and PHP. Splitting the work between '
+        . 'the two of us and keeping the files organised made these parts '
+        . 'easier to finish and to explain.');
     /* References -------------------------------------------------------------- */
     $pdf->heading('refs', 'References');
     $refs = [

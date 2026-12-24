@@ -19,7 +19,7 @@
 
 Submission instructions (from the official cover sheet): print one copy of this
 cover sheet and attach it to a printed copy of the project documentation. Submit
-a CD including softcopies of all documents and the project implementation, OR add
+a CD including soft copies of all documents and the project implementation, OR add
 the QR code linked to the materials uploaded to GitHub. Write all names in
 English, make sure student IDs are correct, and attend the discussion on time in
 your lab session (discussions are scheduled in the last week of the fall
@@ -52,8 +52,8 @@ semester, in lab time).
 
 7FC (7alteta Fried Chicken) is a web application for a fried-chicken restaurant,
 developed for the Network and Web Programming course (CNC111) at E-JUST
-University. The system replaces phone-only ordering and paper table bookings
-with a single website that serves two kinds of users: customers, who browse the
+University. The system lets customers order online instead of only by phone, and book tables
+without paper records. There are two kinds of users: customers, who browse the
 menu (hovering a dish reveals its story and ingredients), place delivery,
 dine-in or pickup orders through step-by-step checkout pages (with saved
 delivery addresses, automatic table assignment and a live order tracker),
@@ -61,10 +61,10 @@ and leave 0–5 star reviews; and staff members, who log in through the
 "Staff Member?" entry to run the Kitchen Display board, the Menu Manager,
 reservations, tables and review moderation. The 7alteta logo appears in the header, hero and footer and as the
 browser-tab favicon (transparent, no white ring), every dish is shown with
-its own distinct food photograph, and a dark/light mode toggle (persisted,
-OS-preference default) themes every page.
+its own different food photo, and there is a dark/light mode toggle. The choice is saved, and by
+default it follows the device setting.
 
-The project was built with the exact technologies required by the course:
+We built the project with the technologies required in the course:
 well-formed XHTML for content, an external CSS stylesheet for presentation,
 separate modular JavaScript files for behaviour, client-side and server-side
 validation with regular expressions, AJAX data interchange in both JSON and
@@ -78,21 +78,21 @@ and interface design.
 | Stakeholder | Interest in the system |
 |---|---|
 | Customers | Browse the photo menu (hover for story/ingredients) and Today's Special, order for delivery, dine-in or pickup, save delivery addresses, get a table auto-assigned, track the order live, leave 0–5 star reviews, and receive clear confirmations and validation messages. |
-| Delivery drivers | See exactly where each delivery order goes (area, street, building, floor, apartment, landmark, phone) and when it is ready to leave. |
+| Delivery drivers | See where each delivery order goes (area, street, building, floor, apartment, landmark, phone) and when it is ready to leave. |
 | Restaurant staff (cashiers, kitchen, floor staff) | See new orders on the Kitchen Display board and advance them through the kitchen stages, confirm or cancel bookings, keep menu prices/availability/special and table status up to date, and moderate reviews. |
 | Restaurant manager / owner | Accurate revenue and order statistics, a menu that can be changed without editing code, and data that cannot be tampered with from the browser. |
-| Course teaching team (CNC111) | A project that demonstrably applies XHTML, CSS, JavaScript, validation, AJAX (JSON/XML), PHP and a database, with organised code and documentation for the lab discussion. |
-| Development team | Maintainable, well-organised code: separated content/presentation/behaviour, grouped folders and commented files. |
+| Course teaching team (CNC111) | A project that uses XHTML, CSS, JavaScript, validation, AJAX (JSON/XML), PHP and a database, with organised code and documentation for the lab discussion. |
+| Development team | Code that is easy to understand and change: HTML, CSS and JavaScript in separate files, grouped folders and comments. |
 
 ## 3. Functional Requirements
 
 | ID | Requirement |
 |---|---|
-| FR1 | The welcome screen and top nav (white in light mode, charcoal-maroon in dark mode) (Menu, Reviews, Track Order, Cart count, distinct "Staff Member?" entry) lead to hash-routed pages (#menu, #reviews, #track, …) so Back/refresh behave sensibly; hero actions: Explore Menu & Order, See Guest Reviews, Project Docs & UML. |
-| FR2 | Customers can view the menu filterable by category (Fried Chicken, Burgers, Sides, Drinks) and search it; hovering/focusing a dish enlarges its photo and floods out a 250px panel with its story, "Made from: ingredients" and "Click to add to cart" (alternating direction; static panel on touch/small screens). Clicking the card or its Add button adds it; sold-out dishes show SOLD OUT and cannot be added. |
-| FR3 | Customers can view Today's Special (staff-chosen, exactly one) with photo/story/ingredients/price and an Add Special button, loaded as XML. |
-| FR4 | Customers can add items to a cart drawer with an Amazon-style stepper (minus becomes delete at quantity 1), toast notifications, subtotal and Proceed to Checkout. |
-| FR5 | Checkout is split into steps: Choose Order Type (summary + Delivery/Dine-In/Pickup choice cards), then the chosen page, then a confirmation page (success badge, order ID/type/customer/total, address or reservation + assigned table, Track Order Live / Rate Your Experience / Order More). Totals and fees are computed server-side. |
+| FR1 | The welcome screen and top nav (white in light mode, charcoal-maroon in dark mode) (Menu, Reviews, Track Order, Cart count, "Staff Member?" button) lead to hash-routed pages (#menu, #reviews, #track, …) so the Back button and refresh still work; hero actions: Explore Menu & Order, See Guest Reviews, Project Docs & UML. |
+| FR2 | Customers can view the menu filtered by category (Fried Chicken, Burgers, Sides, Drinks) and search it; hovering/focusing a dish enlarges its photo and opens a 250px panel beside it with its story, "Made from: ingredients" and "Click to add to cart" (opens to the right or left; shown under the card on small screens). Clicking the card or its Add button adds it; sold-out dishes show SOLD OUT and cannot be added. |
+| FR3 | Customers can view Today's Special (chosen by staff, only one at a time) with photo/story/ingredients/price and an Add Special button, loaded as XML. |
+| FR4 | Customers can add items to a cart drawer with an quantity buttons (minus becomes delete at quantity 1), small confirmation messages, subtotal and Proceed to Checkout. |
+| FR5 | Checkout is split into steps: Choose Order Type (summary + Delivery/Dine-In/Pickup options), then the chosen page, then a confirmation page (order ID/type/customer/total, address or reservation + assigned table, Track Order Live / Rate Your Experience / Order More). Totals and fees are computed server-side. |
 | FR5a | Delivery areas and fees: Borg El Arab EGP 20, New Borg El Arab 25, King Mariout 35, Amreya 40, Agami 50, Alexandria (city) 60; the fee is looked up server-side from the zone, never trusted from the browser. |
 | FR5b | Customers can save delivery addresses (label Home/Work/Other, area, street, building, floor, apartment, landmark) against their phone number; at checkout the saved addresses are listed beside the form, clicking one auto-fills it (default pre-selected), and customers can delete their own saved addresses. |
 | FR6 | Dine-in checkout asks reservation name, number of chairs, date and time, shows a live preview of the auto-assigned table (server AJAX) and the visual floor plan T01–T08 highlighting it. The server assigns the best-fit smallest free table, combines two tables for large groups, and answers Host Waitlist when nothing fits — respecting existing reservations/orders and table status, with no silent double-booking; the final assignment is re-checked at order creation. |
@@ -101,7 +101,7 @@ and interface design.
 | FR9 | Staff can view dashboard statistics: revenue, total/new/active orders, reservations, menu items, table occupancy, active delivery orders and review average/count. |
 | FR10 | Staff run the Kitchen Display board: live tickets with items, type and table/address, one "Mark as <next stage>" button per ticket through New → Frying → Packing → Ready → Served (delivery: Ready → Out for Delivery → Served), or cancel before Ready; illegal transitions are rejected (409). |
 | FR11 | Staff can confirm or cancel reservations; cancelling frees the table and its time slot. |
-| FR12 | Staff use the Menu Manager: inline price editing, Available/Sold Out toggle, Make Special toggle (exactly one special), and add/edit/delete with name, category, price, photo, description, story and ingredients (items in past orders are hidden, not deleted). |
+| FR12 | Staff use the Menu Manager: inline price editing, Available/Sold Out toggle, Make Special button (only one special), and add/edit/delete with name, category, price, photo, description, story and ingredients (items in past orders are hidden, not deleted). |
 | FR13 | Staff can change table status, reflected immediately on the customer floor plan and in auto assignment. |
 | FR14 | Customers can read guest reviews with star rendering and average rating, and submit their own with a 0–5 star picker (0 allowed), name and optional comment; seeded with Ahmed H. (5) and Salma M. (4). |
 | FR15 | Customers can track an order live by order ID + phone (or from the confirmation page), seeing kitchen-stage progress refreshed every 5 seconds without a page reload; a wrong phone is rejected. |
@@ -115,15 +115,15 @@ and interface design.
 | NFR1 | Usability | Friendly inline validation messages under each field; toast confirmations; hash-routed pages with a cart drawer and step-by-step checkout; labelled controls, visible focus states and keyboard-reachable hover panels. |
 | NFR2 | Responsiveness + theming | Dark/light mode via CSS variables and a header toggle (saved choice wins, else prefers-color-scheme; set before first render by js/theme.js).  Fluid grids plus CSS media queries; flood panels become static blocks on touch/narrow screens, no horizontal scroll, reduced-motion support; the layout adapts from desktop to mobile. |
 | NFR3 | Cross-browser | Standard XHTML/CSS/JavaScript with no framework or CDN dependency, so the site works offline and in any modern browser. |
-| NFR4 | Security | PDO prepared statements (SQL injection), htmlspecialchars/escapeHtml output encoding (XSS), password_hash/password_verify, hardened session cookies, server-side re-validation and server-side price calculation. Known limitation: saved addresses are keyed by phone number without a customer account (coursework scope), so anyone who knows a number could list its saved addresses; a production system would add customer accounts. |
-| NFR5 | Reliability | Order + line items inserted in one database transaction; idempotent schema creation/seeding; JSON error responses with correct HTTP status codes. |
+| NFR4 | Security | PDO prepared statements (SQL injection), htmlspecialchars/escapeHtml output encoding (XSS), password_hash/password_verify, session cookies with secure settings, server-side re-validation and server-side price calculation. Known limitation: saved addresses are keyed by phone number without a customer account (coursework scope), so anyone who knows a number could list its saved addresses; a production system would add customer accounts. |
+| NFR5 | Reliability | Order + line items inserted in one database transaction; the tables and seed data are created automatically if they do not exist; JSON error responses with correct HTTP status codes. |
 | NFR6 | Maintainability | Separation of concerns (XHTML/CSS/JS), folders grouped by responsibility, commented and consistently named files, shared validation rules mirrored on client and server. |
 | NFR7 | Portability | Runs on XAMPP (Apache + MySQL) as documented for the course; a double-click portable package (bundled Windows PHP runtime, SQLite data travelling with the folder) runs it on any lab PC and on a phone over the same Wi-Fi; anywhere PHP runs via the automatic SQLite fallback with identical tables. Staff login for the demo: admin / 7fc-admin-2026 (hashed in the database). |
 | NFR8 | Performance | AJAX updates only the needed part of the page; small JSON/XML payloads; indexed primary/foreign keys. |
 
 ## 5. System Architecture
 
-The application follows a layered architecture with a strict separation of
+The application follows a layered architecture with a clear separation of
 concerns. `index.html` contains only XHTML content; `css/style.css` contains all
 presentation; `js/theme.js` (dark/light mode), `js/validation.js` and `js/app.js` contain all behaviour. The
 browser communicates with PHP endpoints under `api/` using AJAX: JSON for the
@@ -206,7 +206,7 @@ Order * — 1 CustomerAddress (optional, delivery).
    orders) with JavaScript regular expressions.
 3. Browser sends `POST api/orders.php` (JSON).
 4. PHP re-validates server-side with the same regex rules.
-5. PHP selects authoritative menu prices with a prepared statement.
+5. PHP reads the menu prices from the database with a prepared statement.
 6. Database returns the prices.
 7. PHP computes the subtotal server-side, adds the delivery fee from the
    server-side zone table (`includes/delivery.php`) and, for dine-in,
@@ -225,7 +225,7 @@ The MySQL database `7fc_restaurant` (`database/schema.sql`, importable through
 phpMyAdmin) contains eight normalised, related tables. Existing databases are migrated
 in place by `includes/db.php` (missing delivery/address/photo/story/reviews
 columns and tables are added, the Chicken category becomes Fried Chicken and
-old order statuses become the kitchen stages), so updating never requires
+old order statuses become the kitchen stages), so updating does not require
 re-importing or losing orders. Foreign keys enforce the
 relationships shown in the ERD (Figure 5 in the PDF); `order_items` is a
 separate table (not a JSON blob) so order history stays queryable and price
@@ -235,7 +235,7 @@ when MySQL is unavailable, so the application runs anywhere.
 | Table | Fields (type, key) | Purpose |
 |---|---|---|
 | users | id INT PK; username VARCHAR(50) UNIQUE; password_hash VARCHAR(255); role VARCHAR(20); created_at DATETIME | Staff accounts; passwords hashed with password_hash. |
-| menu_items | id INT PK; name VARCHAR(100); category VARCHAR(30); price DECIMAL(10,2); description, story, ingredients TEXT; is_spicy, is_popular, is_special, available, hidden TINYINT; image VARCHAR(255) | Dishes in Fried Chicken/Burgers/Sides/Drinks with EGP prices, hover story/ingredients, exactly one is_special, sold-out + hidden flags and a photo in images/menu/. 21 seeded items. |
+| menu_items | id INT PK; name VARCHAR(100); category VARCHAR(30); price DECIMAL(10,2); description, story, ingredients TEXT; is_spicy, is_popular, is_special, available, hidden TINYINT; image VARCHAR(255) | Dishes in Fried Chicken/Burgers/Sides/Drinks with EGP prices, hover story/ingredients, only one dish has is_special, sold-out + hidden flags and a photo in images/menu/. 21 seeded items. |
 | customer_addresses | id INT PK; customer_name VARCHAR(60); phone VARCHAR(20); label VARCHAR(20); area VARCHAR(60); street VARCHAR(120); building VARCHAR(30); floor, apartment VARCHAR(10) NULL; landmark VARCHAR(120) NULL; notes TEXT NULL; is_default TINYINT; created_at DATETIME | Saved delivery addresses keyed by phone; area is a delivery zone (fee table in includes/delivery.php). |
 | restaurant_tables | id INT PK; name VARCHAR(10) UNIQUE (T01–T08); seats INT; zone VARCHAR(30); status VARCHAR(20) | Floor-plan tables with seat counts, zones and available/reserved/occupied status. |
 | orders | id INT PK; customer_name VARCHAR(60); phone VARCHAR(20); table_id, second_table_id INT FK NULL; notes TEXT NULL; total_price DECIMAL(10,2); status VARCHAR(20) kitchen stage; created_at DATETIME; order_type VARCHAR(20); delivery_fee DECIMAL(10,2); address_id INT FK NULL; delivery address snapshot; chairs INT; reservation_date DATE; reservation_time VARCHAR(5); assigned_tables VARCHAR(60) | One row per checkout (dine_in/pickup/delivery); total = subtotal + server fee; dine-in records chairs/date/time and auto-assigned table(s) label; address snapshot preserved. |
@@ -285,7 +285,7 @@ object of per-field messages, which the JavaScript displays in the same places.
 
 ## 9. AJAX Design: JSON and XML
 
-The page never reloads after the first load. JavaScript `fetch()` calls
+The page does not reload after the first load. JavaScript `fetch()` calls
 exchange JSON with the PHP endpoints (serialised with `JSON.stringify`, parsed
 with `response.json()`), while Today's Special is delivered as an XML document
 from `api/special.php` and parsed with `DOMParser` — demonstrating both
@@ -325,15 +325,15 @@ unauthenticated, 404 not found, 409 conflict, 422 validation failed.
 The interface offers dark and light modes (CSS variables; header toggle
 persisted in localStorage, defaulting to the OS preference, applied before
 first render by the external js/theme.js): light is clean white/red/gold,
-dark is deep charcoal-maroon with warm cream text; both themes were screenshot-checked page by page for readable contrast (header, cards, forms, flood panel, cart, staff portal). The header shows the
+dark is deep charcoal-maroon with warm cream text; we checked that the text is readable in both themes on all pages. The header shows the
 logo plus one name (7alteta Fried Chicken, no abbreviation badge). Food
-photography is local (`images/`, works offline) with a distinct photo per
-dish. The transparent logo (no white sticker ring) is the browser-tab
-favicon (`images/favicon.ico` + PNG sizes + apple-touch-icon, cache-busted)
-and appears in the header, hero and footer. Layout is built from responsive CSS
-grids with no horizontal scroll: the two-column menu (so flood panels always
-stay in the viewport) stacks on narrow screens with static story panels, and
-the cart is a full-height drawer. The stylesheet demonstrably uses element,
+photography is local (`images/`, works offline) with a different photo for each
+dish. The transparent logo is also the browser-tab favicon
+(`images/favicon.ico`, PNG sizes and apple-touch-icon) and appears in the
+header, hero and footer. The layout uses CSS grids and changes with the
+screen size, so there is no horizontal scrolling. On narrow screens the
+menu cards stack and the story panel is shown under the card. The cart
+opens as a drawer from the side. The stylesheet uses element,
 class, id, descendant, child, adjacent-sibling and attribute selectors,
 `:hover`/`:focus-within` flood reveal, media queries and
 `prefers-reduced-motion` support.
@@ -346,35 +346,59 @@ class, id, descendant, child, adjacent-sibling and attribute selectors,
   two-column photo cards whose 250px flood panel (story, ingredients,
   "Click to add to cart") alternates direction on hover/focus, SOLD OUT
   badges and a name/price/Add row; static panels on small screens.
-- Cart drawer with Amazon-style stepper (trash at quantity 1), subtotal and
-  Proceed to Checkout; checkout steps with big choice cards, saved-address
-  list beside the delivery form, floor plan + live auto-assigned-table
-  preview on the dine-in page, and a confirmation page with success badge.
+- Cart drawer with quantity buttons (the minus button becomes delete at
+  quantity 1), subtotal and Proceed to Checkout. Checkout is split into
+  steps, with saved addresses beside the delivery form and the floor plan
+  with the assigned table on the dine-in page.
 - Reviews page with 0–5 star picker, average and review cards; Live Order
   Tracker with stage progress pills; Project Docs & UML page.
 - Staff portal: statistic cards and tabs for Kitchen Board (order tickets
   with "Mark as <next stage>"), Menu Manager (inline price, Available/Sold
   Out, Make Special, add/edit form), Reservations, Tables and Reviews.
-- Feedback everywhere: inline field errors, form result lines, and toast
-  confirmations for every successful action.
+On a phone, the header buttons wrap onto two lines and the menu cards take
+the full width of the screen. The story and ingredients are shown under
+each dish instead of in a hover panel, because phones do not have a mouse.
+Buttons and form fields are tall enough to tap, and the cart button stays
+at the bottom corner of the screen so it is easy to reach while scrolling
+the menu. The checkout forms use the phone keyboard for phone numbers and
+dates. We tested the main pages at phone widths in both light and dark
+mode to make sure nothing is cut off and the text can be read.
 
-Portable running: the portable package bundles a Windows PHP runtime; double-click `START-7FC-WINDOWS.bat` (or `start-7fc.sh` / `start-7fc.command`), then open the printed LAN address on a phone on the same Wi-Fi. `START-HERE.txt` gives the 1-minute guide and `REQUIREMENTS-CHECKLIST.md` maps every CNC111 rubric item to its evidence. The page links a web-app manifest (`manifest.webmanifest`, 192/512 icons, theme colour) for Add to Home Screen; no service worker is used, deliberately, so the assessed demo never serves a stale cache. Static markup validates against the XHTML 1.0 Strict DTD; phone keyboards/pickers (tel, date, time, numeric) are applied at runtime by JavaScript progressive enhancement so the static XHTML stays DTD-valid.
+- Error messages are shown under the fields, and a small message appears
+  when an action succeeds.
+
+Running the portable package: it includes PHP for Windows. Double-click
+`START-7FC-WINDOWS.bat` (or `start-7fc.sh` / `start-7fc.command`), then open
+the printed address on a phone on the same Wi-Fi. `START-HERE.txt` explains
+how to run it, and `REQUIREMENTS-CHECKLIST.md` shows where each CNC111
+requirement is done. The page links a web-app manifest
+(`manifest.webmanifest`, 192/512 icons, theme colour) for Add to Home
+Screen. We did not add a service worker, so the browser always loads the
+newest files. The HTML file is valid XHTML 1.0 Strict. JavaScript adds the
+phone input types (tel, date, time) when the page loads, so phones show the
+right keyboard but the file itself stays valid XHTML.
 
 ## 11. Conclusion
 
-The 7FC (7alteta Fried Chicken) web application delivers a complete, working
-restaurant system — welcome screen and hover flood menu, step-by-step
-delivery/dine-in/pickup checkout with saved addresses and auto table
-assignment, live order tracking, guest reviews, and a staff Kitchen Display
-and Menu Manager — using exactly the technologies of the CNC111
-course: well-formed XHTML separated from external CSS, modular JavaScript, dual
-client/server regex validation with friendly messages, AJAX in both JSON and
-XML, PHP server-side logic with secure sessions and prepared statements, and a
-related MySQL database. The project is organised into clearly grouped,
-commented folders so each part can be explained during the lab discussion.
-Future enhancements could include online payment, email/SMS confirmations, and a
-loyalty programme, none of which would require restructuring the current
-architecture.
+Our 7FC (7alteta Fried Chicken) website has a welcome page, a menu with a
+hover panel for each dish, checkout for delivery, dine-in and pickup, saved
+delivery addresses, automatic table assignment, order tracking, guest
+reviews, and staff pages for the kitchen and the menu. We used the
+technologies from the CNC111 course: XHTML with external CSS, JavaScript in
+separate files, validation with regular expressions on the client and the
+server, AJAX with JSON and XML, PHP on the server, and a MySQL database
+with related tables. The files are grouped in folders so we can explain
+each part in the lab discussion. In the future we could add online
+payment, email or SMS confirmations, and a loyalty programme.
+
+Working on this project helped us practise how the parts of a website fit
+together: the page the user sees, the JavaScript that reacts to clicks and
+checks the input, the PHP code on the server, and the database tables
+behind it. The hardest parts were the automatic table assignment, because
+the preview and the final booking must give the same answer, and keeping
+the validation rules the same in JavaScript and PHP. Splitting the work
+between the two of us and keeping the files organised made these parts
+easier to finish and to explain.
 
 ## References
 
@@ -384,5 +408,5 @@ architecture.
 4. The PHP Group, *PHP Manual: PDO, password_hash/password_verify, Sessions*. https://www.php.net/manual/en/
 5. Oracle, *MySQL 8.0 Reference Manual: InnoDB, Foreign Keys*. https://dev.mysql.com/doc/refman/8.0/en/
 6. Apache Friends, *XAMPP (Apache + MariaDB/MySQL + PHP + phpMyAdmin)*. https://www.apachefriends.org/
-7. Food photography downloaded into `images/` for offline use; the source page for every dish photo is listed in README §6 (hero/banner photography from Pexels, https://www.pexels.com/; the 7alteta Family Bucket photo is the project team's own branded composite with the team logo printed on the bucket).
+7. Food photography downloaded into `images/` for offline use; the source page for every dish photo is listed in README §6 (hero/banner photography from Pexels, https://www.pexels.com/; the 7alteta Family Bucket photo is the we added our logo to the bucket photo ourselves).
 8. Object Management Group, *OMG Unified Modeling Language (UML) Specification*. https://www.omg.org/spec/UML/
