@@ -236,7 +236,7 @@ fresh database.
   Delivery orders also have Out for Delivery.
 - Reviews page with 0 to 5 stars. Zero stars is allowed. The page shows
   the average rating.
-- Project Docs & UML page inside the site, with a link to the PDF.
+- Project Docs & UML page inside the site.
 
 **Staff side** (login from "Staff Member?")
 
