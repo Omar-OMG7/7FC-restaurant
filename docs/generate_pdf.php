@@ -931,7 +931,7 @@ function buildSections(PdfBuilder $pdf): void
     /* 3. Functional requirements -------------------------------------------- */
     $pdf->heading('s3', '3. Functional Requirements');
     $pdf->table(['ID', 'Requirement'], [
-        ['FR1', 'Welcome screen and top nav (white in light mode, charcoal-maroon in dark mode) (Menu, Reviews, Track Order, Cart count, "Staff Member?" button) lead to hash-routed pages (#menu, #reviews, #track, ...) so the Back button and refresh still work; hero actions: Explore Menu & Order, See Guest Reviews, Project Docs & UML.'],
+        ['FR1', 'Welcome screen and top nav (white in light mode, charcoal-maroon in dark mode) (Menu, Reviews, Track Order, Cart count, "Staff Member?" button) lead to hash-routed pages (#menu, #reviews, #track, ...) so the Back button and refresh still work; hero actions: Explore Menu & Order and See Guest Reviews.'],
         ['FR2', 'Menu filtered by category (Fried Chicken, Burgers, Sides, Drinks) and searchable; hovering/focusing a dish enlarges its photo and opens a 250px panel beside it with its story, "Made from: ingredients" and "Click to add to cart" (opens to the right or left; shown under the card on small screens). Clicking the card or its Add button adds it; sold-out dishes show SOLD OUT and cannot be added.'],
         ['FR3', 'Today\'s Special (chosen by staff, only one at a time) with photo/story/ingredients/price and an Add Special button, loaded as XML.'],
         ['FR4', 'Cart drawer with an quantity buttons (minus becomes delete at quantity 1), small confirmation messages, subtotal and Proceed to Checkout.'],
@@ -948,7 +948,7 @@ function buildSections(PdfBuilder $pdf): void
         ['FR13', 'Staff can change table status, reflected immediately on the customer floor plan and in auto assignment.'],
         ['FR14', 'Guest reviews with star rendering and average rating; submit with a 0-5 star picker (0 allowed), name and optional comment; seeded Ahmed H. (5) and Salma M. (4).'],
         ['FR15', 'Live Order Tracker by order ID + phone (or from confirmation), kitchen-stage progress refreshed every 5 seconds without reload; wrong phone rejected.'],
-        ['FR16', 'In-app Project Docs & UML page summarising architecture, UML/ERD and requirements coverage, linking to this PDF.'],
+        ['FR16', 'In-app Project Docs & UML page summarising architecture, UML/ERD and requirements coverage.'],
         ['FR17', 'Staff can delete a guest review for moderation (authenticated).'],
     ], [0.10, 0.90]);
 
@@ -1141,7 +1141,7 @@ function buildSections(PdfBuilder $pdf): void
         . 'class, id, descendant, child, adjacent-sibling and attribute selectors, '
         . ':hover/:focus-within flood reveal, media queries and reduced-motion '
         . 'support.');
-    $pdf->bullet('Welcome page: sticky header (logo + name, Menu, Reviews, Track Order, Cart count, dark/light toggle, "Staff Member?"), photo hero with transparent logo, "FRESH - CRISPY - MADE TO ORDER", Explore Menu & Order / See Guest Reviews / Project Docs & UML actions, Customer/Staff entry cards, feature cards.');
+    $pdf->bullet('Welcome page: sticky header (logo + name, Menu, Reviews, Track Order, Cart count, dark/light toggle, "Staff Member?"), photo hero with transparent logo, "FRESH - CRISPY - MADE TO ORDER", Explore Menu & Order / See Guest Reviews / Customer/Staff entry cards, feature cards.');
     $pdf->bullet('Menu page: Today\'s Special banner (Add Special), category pills and search, two-column photo cards whose 250px flood panel (story, ingredients, "Click to add to cart") alternates direction on hover/focus, SOLD OUT badges, name/price/Add row; static panels on small screens.');
     $pdf->bullet('Cart drawer with quantity buttons (the minus button becomes delete at quantity 1) and Proceed to Checkout. Checkout is split into steps, with saved addresses beside the delivery form and the floor plan with the assigned table on the dine-in page.');
     $pdf->bullet('Reviews page with 0-5 star picker, average and review cards; Live Order Tracker with stage progress pills; Project Docs & UML page.');

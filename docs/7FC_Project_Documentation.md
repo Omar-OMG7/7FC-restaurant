@@ -88,7 +88,7 @@ and interface design.
 
 | ID | Requirement |
 |---|---|
-| FR1 | The welcome screen and top nav (white in light mode, charcoal-maroon in dark mode) (Menu, Reviews, Track Order, Cart count, "Staff Member?" button) lead to hash-routed pages (#menu, #reviews, #track, …) so the Back button and refresh still work; hero actions: Explore Menu & Order, See Guest Reviews, Project Docs & UML. |
+| FR1 | The welcome screen and top nav (white in light mode, charcoal-maroon in dark mode) (Menu, Reviews, Track Order, Cart count, "Staff Member?" button) lead to hash-routed pages (#menu, #reviews, #track, …) so the Back button and refresh still work; hero actions: Explore Menu & Order and See Guest Reviews. |
 | FR2 | Customers can view the menu filtered by category (Fried Chicken, Burgers, Sides, Drinks) and search it; hovering/focusing a dish enlarges its photo and opens a 250px panel beside it with its story, "Made from: ingredients" and "Click to add to cart" (opens to the right or left; shown under the card on small screens). Clicking the card or its Add button adds it; sold-out dishes show SOLD OUT and cannot be added. |
 | FR3 | Customers can view Today's Special (chosen by staff, only one at a time) with photo/story/ingredients/price and an Add Special button, loaded as XML. |
 | FR4 | Customers can add items to a cart drawer with an quantity buttons (minus becomes delete at quantity 1), small confirmation messages, subtotal and Proceed to Checkout. |
@@ -105,7 +105,7 @@ and interface design.
 | FR13 | Staff can change table status, reflected immediately on the customer floor plan and in auto assignment. |
 | FR14 | Customers can read guest reviews with star rendering and average rating, and submit their own with a 0–5 star picker (0 allowed), name and optional comment; seeded with Ahmed H. (5) and Salma M. (4). |
 | FR15 | Customers can track an order live by order ID + phone (or from the confirmation page), seeing kitchen-stage progress refreshed every 5 seconds without a page reload; a wrong phone is rejected. |
-| FR16 | An in-app Project Docs & UML page summarises architecture, UML/ERD and requirements coverage, linking to this PDF documentation. |
+| FR16 | An in-app Project Docs & UML page summarises architecture, UML/ERD and requirements coverage. |
 | FR17 | Staff can delete a guest review for moderation (authenticated). |
 
 ## 4. Non-Functional Requirements
@@ -341,7 +341,7 @@ class, id, descendant, child, adjacent-sibling and attribute selectors,
 - Welcome page: sticky header (logo + name, Menu, Reviews, Track Order, Cart
   count, dark/light toggle, "Staff Member?"), photo hero with transparent logo,
   "FRESH • CRISPY • MADE TO ORDER", Explore Menu & Order / See Guest Reviews /
-  Project Docs & UML actions, Customer/Staff entry cards and feature cards.
+  Customer/Staff entry cards and feature cards.
 - Menu page: Today's Special banner (Add Special), category pills and search,
   two-column photo cards whose 250px flood panel (story, ingredients,
   "Click to add to cart") alternates direction on hover/focus, SOLD OUT
