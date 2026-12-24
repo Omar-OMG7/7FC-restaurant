@@ -1078,12 +1078,8 @@ ul {
     }
 }
 
-/* ==========================================================================
-   Visual upgrade: photography, logo, glass header, delivery checkout.
-   Food photos and the logo live in images/ so the site works offline.
-   ========================================================================== */
-
-/* Glass sticky navbar with the round 7alteta logo */
+/* Header with photo background colour and the round 7alteta logo.
+   Photos and the logo are in images/, so the site works offline. */
 #site-header {
     background-color: rgba(127, 29, 29, 0.92);
     backdrop-filter: blur(8px);
@@ -1404,13 +1400,9 @@ ul {
     }
 }
 
-/* ==========================================================================
-   Gemini-experience merge: white header, hash-routed pages, directional
-   white "flood panel" hover menu, reviews, split checkout steps, auto
-   table assignment preview, live tracker and Kitchen Display board.
-   These rules intentionally come last so they blend over the earlier
-   photo-hero styling without hiding the staff entry card text.
-   ========================================================================== */
+/* Later rules: white header, hash-routed pages, hover menu panel,
+   reviews, checkout steps, table preview, tracker and Kitchen Display.
+   These rules come after the earlier ones, so they override them. */
 
 html,
 body {
@@ -1424,7 +1416,7 @@ a:focus-visible,
     outline-offset: 2px;
 }
 
-/* ---------- White sticky header (Gemini) with distinct staff entry ------ */
+/* ---------- White sticky header with staff button ---------- */
 #site-header {
     background-color: rgba(255, 255, 255, 0.97);
     color: #7f1d1d;
@@ -1632,7 +1624,7 @@ a:focus-visible,
     cursor: not-allowed;
 }
 
-/* ---------- Menu flood-panel hover experience --------------------------- */
+/* ---------- Menu hover panel ---------- */
 /* Two columns on desktop so each card has a neighbour to flood over:
    even cards flood right, odd cards flood left, always inside the page. */
 .menu-grid {
@@ -1704,7 +1696,7 @@ a:focus-visible,
     cursor: not-allowed;
 }
 
-/* The directional white panel that "floods" out beside the hovered dish. */
+/* The white panel that opens beside the dish on hover. */
 .flood-panel {
     position: absolute;
     top: 1.1em;
@@ -2221,15 +2213,11 @@ input[type="text"].inline-price {
     }
 }
 
-/* ==========================================================================
-   Dark / light mode + original flood-hover rebuild (final cascade layer)
-   --------------------------------------------------------------------------
-   Colours live in CSS variables. js/theme.js sets data-theme="light" or
-   "dark" on <html> before the body renders (saved choice first, else the
-   OS prefers-color-scheme), and the header toggle flips + saves it.
-   Light = clean white / red / gold. Dark = deep charcoal-maroon surfaces,
-   warm cream text, red/gold accents. Photos are unchanged in both.
-   ========================================================================== */
+/* Dark and light mode.
+   Colours are CSS variables. js/theme.js sets data-theme="light" or
+   "dark" on <html> before the page is shown. The saved choice is used
+   first, otherwise the device setting. The header toggle changes the
+   theme and saves it. */
 
 :root {
     --bg: #fff8f0;
@@ -2424,12 +2412,10 @@ html[data-theme="dark"] .form-result-error, html[data-theme="dark"] .field-error
 html[data-theme="dark"] .stat-card .stat-value { color: #fbbf24; }
 html[data-theme="dark"] .total-row strong, html[data-theme="dark"] #cart-total { color: #fca5a5; }
 
-/* ---------- Menu card + flood panel: the original Gemini concept -------
-   Simple card: photo (16/10, zooms to 1.1 on hover) + name/price/Add row.
-   On hover a 250px panel floods out sideways from the card edge, growing
-   from that edge (transform-origin), 0.28s ease, transform/opacity only.
-   The panel never takes pointer events, so it cannot flicker, and the
-   card itself does not move or scale - only the photo zooms. */
+/* Menu card and hover panel.
+   The card is a photo with the name, price and Add button under it.
+   On hover, a 250px panel opens beside the card with the story and
+   ingredients. The card does not move; only the photo zooms a little. */
 .menu-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.4em;
@@ -2601,20 +2587,10 @@ html[data-theme="dark"] .flood-panel .flood-cta { color: #fca5a5; }
     }
 }
 
-/* ==========================================================================
-   Theme contrast repair (final cascade layer)
-   --------------------------------------------------------------------------
-   Screenshot QA in both themes found: a white square behind the header
-   logo, a maroon light-mode header (the Gemini original is clean white),
-   an invisible hero outline button in light mode, dark-red choice-card
-   titles on dark cards, white nav pills in dark mode, and several muted /
-   badge / form colours below readable contrast in one theme or the other.
-   This layer redefines the palette variables and re-points every
-   component at them, so each text/background pair is readable in BOTH
-   themes. Fixed colours remain only where they sit on a fixed background
-   in both themes (white text on red buttons, hero photo overlay, status
-   badges with their own paired background).
-   ========================================================================== */
+/* Theme colours.
+   These variables are used by the header, cards, forms and buttons so
+   the text stays readable in both light and dark mode. Some colours
+   stay fixed, for example white text on the red buttons. */
 
 :root {
     --bg: #fff8f0;
@@ -2716,7 +2692,7 @@ html, body {
     color: var(--gold-text);
 }
 
-/* ---------- Header: white in light (Gemini), charcoal-maroon in dark ---- */
+/* ---------- Header colours in light and dark mode ---------- */
 #site-header {
     background-color: var(--header-bg);
     color: var(--header-text);
@@ -3261,9 +3237,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     .logo-img { width: 40px; height: 40px; }
 }
 
-/* Containers the first theme pass missed (found in screenshot QA):
-   staff panel and cart lines kept white backgrounds in dark mode, and an
-   earlier !important flood-CTA colour beat the dark-theme override. */
+/* Staff panel and cart lines use the theme background colour. */
 .staff-panel, .cart-line, .cart-breakdown {
     background-color: var(--surface);
     color: var(--text);
@@ -3284,15 +3258,9 @@ html[data-theme="dark"] .flood-panel .flood-cta { color: #fca5a5 !important; }
 
 .stat-card .stat-label, .record-meta, .record-items { color: var(--muted); }
 
-/* ==========================================================================
-   Phone finalisation layer (portable + mobile QA at 360/390/430px)
-   --------------------------------------------------------------------------
-   Screenshot QA found no horizontal overflow, but nav pills, buttons and
-   inputs were 31-39px tall - too small to tap comfortably. Every
-   interactive control now has a >= 44px touch target, phone form inputs
-   keep a 16px font (stops iOS focus zoom), and fixed elements respect
-   the phone safe-area insets.
-   ========================================================================== */
+/* Phone sizes.
+   Buttons and inputs are at least 44px tall so they are easy to tap.
+   Form inputs use a 16px font so iPhones do not zoom in on focus. */
 
 button, .pill, .nav-button, .theme-toggle, .star-val,
 .primary-button, .secondary-button, .outline-button, .action-button,
