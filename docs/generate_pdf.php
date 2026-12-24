@@ -540,8 +540,7 @@ function buildToc(PdfBuilder $pdf, array $sectionPages): void
         ['s8', '8. Validation Design', 0],
         ['s9', '9. AJAX Design: JSON and XML', 0],
         ['s10', '10. Interface Design', 0],
-        ['s11', '11. Testing', 0],
-        ['s12', '12. Conclusion', 0],
+        ['s11', '11. Conclusion', 0],
         ['refs', 'References', 0],
     ];
     foreach ($entries as [$key, $title, $level]) {
@@ -916,7 +915,7 @@ function buildSections(PdfBuilder $pdf): void
         . 'XML, PHP on the server side, and a MySQL database of related tables accessed '
         . 'through PDO prepared statements. This document describes the requirements, '
         . 'design (including UML diagrams), database, validation and AJAX design, '
-        . 'interface, and the automated testing that verifies the implementation.');
+        . 'and interface design.');
 
     /* 2. Stakeholders ------------------------------------------------------- */
     $pdf->heading('s2', '2. Stakeholders');
@@ -926,7 +925,7 @@ function buildSections(PdfBuilder $pdf): void
         ['Restaurant staff (cashiers, kitchen, floor staff)', 'See new orders on the Kitchen Display board and advance them through the kitchen stages, confirm or cancel bookings, keep menu prices/availability/special and table status up to date, and moderate reviews.'],
         ['Restaurant manager / owner', 'Accurate revenue and order statistics, a menu that can be changed without editing code, and data that cannot be tampered with from the browser.'],
         ['Course teaching team (CNC111)', 'A project that demonstrably applies XHTML, CSS, JavaScript, validation, AJAX (JSON/XML), PHP and a database, with organised code and documentation for the lab discussion.'],
-        ['Development team', 'Maintainable, well-organised code: separated content/presentation/behaviour, grouped folders, commented files and automated tests.'],
+        ['Development team', 'Maintainable, well-organised code: separated content/presentation/behaviour, grouped folders and commented files.'],
     ], [0.32, 0.68]);
 
     /* 3. Functional requirements -------------------------------------------- */
@@ -1148,51 +1147,7 @@ function buildSections(PdfBuilder $pdf): void
     $pdf->bullet('Staff portal: statistic cards and tabs for Kitchen Board ("Mark as <next stage>" tickets), Menu Manager (inline price, Available/Sold Out, Make Special, add/edit form), Reservations, Tables and Reviews.');
     $pdf->bullet('Feedback everywhere: inline field errors, form result lines, and toast confirmations for every successful action.');
 
-    /* 11. Testing ------------------------------------------------------------- */
-    $pdf->heading('s11', '11. Testing');
-    $pdf->para('Testing is automated and repeatable: tests/run_tests.sh starts the '
-        . 'application on a throwaway database and runs 64 checks (TC1-TC32) against '
-        . 'the real HTTP endpoints, including parsing the rendered home page as XML '
-        . 'to prove XHTML well-formedness. The JavaScript was additionally '
-        . 'syntax-checked with Node.js (node --check), and every PHP file passes '
-        . 'php -l. Latest run: 64 passed, 0 failed (PHP 8.3, SQLite fallback with '
-        . 'identical tables; the same code paths serve MySQL through PDO).');
-    $pdf->table(['ID', 'Test case', 'Expected result', 'Actual'], [
-        ['TC1', 'Home page markup and separation of concerns', '200; well-formed XHTML 1.0 Strict (XML parse); external CSS/JS linked; no inline style/handlers', 'Pass'],
-        ['TC2', 'Menu JSON, category filter, search', '21 items; Burgers filter excludes drinks; search finds Spicy Volcano Burger', 'Pass'],
-        ['TC3', 'Today\'s Special XML', 'Well-formed XML; seeded special with story/ingredients; no discount price', 'Pass'],
-        ['TC4', 'Floor-plan tables endpoint', 'Tables T01-T08 with seats, zones and statuses', 'Pass'],
-        ['TC5', 'Place order (2x Classic Crunch + fries, fake client total sent)', '201; server total 345 EGP; client total ignored', 'Pass'],
-        ['TC6', 'Invalid orders: bad phone, empty cart, bad name/unknown item', 'Each rejected with 422 and field messages', 'Pass'],
-        ['TC7', 'Reserve table T03 for a future date/time', '201 with reservation ID', 'Pass'],
-        ['TC8', 'Double-book same table/date/time', 'Rejected with 409 conflict', 'Pass'],
-        ['TC9', 'Guests exceed seats; reservation in the past', 'Each rejected with 422', 'Pass'],
-        ['TC10', 'Staff endpoints without login', 'Dashboard and order list rejected with 401', 'Pass'],
-        ['TC11', 'Staff login: wrong password, old PIN 1234, correct password', '401, 401, then 200 + session confirmed by api/me.php', 'Pass'],
-        ['TC12', 'Kitchen stages and illegal transition', 'New->Served rejected 409; New->Frying->Packing->Ready->Served succeeds; revenue 345', 'Pass'],
-        ['TC13', 'Confirm then cancel reservation', '200; cancelled slot can be booked again', 'Pass'],
-        ['TC14', 'Menu CRUD incl. story/ingredients; invalid item', 'CRUD succeeds; sold-out stays visible SOLD OUT; invalid 422', 'Pass'],
-        ['TC15', 'Staff table status change', 'T08 becomes available on the floor plan', 'Pass'],
-        ['TC16', 'Hash pages, flood menu, Fried Chicken', 'All pages + Staff Member?/Track/Docs; flood + hash router in JS/CSS; story/ingredients x21; one special', 'Pass'],
-        ['TC17', 'Favicon, logo, hero and menu photos', 'Files exist, linked in index.html, served; every menu photo exists on disk', 'Pass'],
-        ['TC18', 'Pickup order (fake client fee sent)', '201; delivery_fee 0; server total 110; 20-minute estimate', 'Pass'],
-        ['TC19', 'Delivery to Agami, save address, fake fee/total', '201; fee 50 server-side; total 195; address + 45-60 min estimate', 'Pass'],
-        ['TC20', 'Delivery without address; unserved area', 'Each rejected with 422 and field messages', 'Pass'],
-        ['TC21', 'Saved addresses list/save/delete ownership/invalid', 'Listed by phone with zone fees; delete needs owning phone (404 then 200); invalid 422', 'Pass'],
-        ['TC22', 'Staff delivery view and stages', 'Type/address/fee shown; Ready->Served 409, Ready->Out for Delivery->Served succeeds', 'Pass'],
-        ['TC23', 'Old-schema database migration', 'Photo/story backfilled; Chicken->Fried Chicken; one special; reviews seeded; pending->New; preview+delivery work', 'Pass'],
-        ['TC24', 'Guest reviews', 'Seeded average 4.5; 0 stars accepted; 6 stars/invalid name 422', 'Pass'],
-        ['TC25', 'Auto table assignment', 'Preview T03; combined for 10; waitlist 16; order matches preview; overlap T04; reservation blocks', 'Pass'],
-        ['TC26', 'Live order tracker', 'Id+phone stages incl. Out for Delivery; wrong phone 404; dine-in table shown', 'Pass'],
-        ['TC27', 'Staff Make Special', 'Unauthenticated 401; XML special changes; exactly one special', 'Pass'],
-        ['TC28', 'Inline price + sold-out order', 'Price edit 200; sold-out visible, order rejected 422', 'Pass'],
-        ['TC29', 'Review moderation', 'Unauthenticated delete 401; staff delete removes review', 'Pass'],
-        ['TC30', 'Cancel guard + dashboard', 'Cancel New 200; cancelled terminal 409; active orders + review average reported', 'Pass'],
-        ['TC31', 'Logout', 'Session ended; staff endpoints reject with 401 again', 'Pass'],
-        ['TC32', 'XHTML Strict cleanliness, PWA/portable files, hidden dish', 'No HTML5-only attrs/types or duplicate ids; manifest/icons/launchers present; deleted dish hidden from public menu', 'Pass'],
-    ], [0.08, 0.42, 0.40, 0.10], 9);
-
-    /* 12. Conclusion ---------------------------------------------------------- */
+    /* 11. Conclusion ---------------------------------------------------------- */
     $pdf->para('Portable running: the portable package bundles a Windows PHP runtime; '
         . 'double-click START-7FC-WINDOWS.bat (or start-7fc.sh / start-7fc.command), then '
         . 'open the printed LAN address on a phone on the same Wi-Fi. START-HERE.txt gives '
@@ -1203,7 +1158,7 @@ function buildSections(PdfBuilder $pdf): void
         . 'validates against the XHTML 1.0 Strict DTD; phone keyboards/pickers (tel, date, '
         . 'time, numeric) are applied at runtime by JavaScript progressive enhancement so '
         . 'the static XHTML stays DTD-valid.');
-    $pdf->heading('s12', '12. Conclusion');
+    $pdf->heading('s11', '11. Conclusion');
     $pdf->para('The 7FC (7alteta Fried Chicken) web application delivers a complete, '
         . 'working restaurant system - welcome screen and hover flood menu, '
         . 'step-by-step delivery/dine-in/pickup checkout with saved addresses and '
@@ -1214,8 +1169,7 @@ function buildSections(PdfBuilder $pdf): void
         . 'AJAX in both JSON and XML, PHP server-side logic with secure sessions and '
         . 'prepared statements, and a related MySQL database. The project is organised '
         . 'into clearly grouped, commented folders so each part can be explained '
-        . 'during the lab discussion, and 64 automated tests verify that every feature '
-        . 'works as documented. Future enhancements could include online payment, '
+        . 'during the lab discussion. Future enhancements could include online payment, '
         . 'email/SMS confirmations, and a loyalty programme, none of which would '
         . 'require restructuring the current architecture.');
 

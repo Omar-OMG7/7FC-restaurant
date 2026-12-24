@@ -43,8 +43,7 @@ semester, in lab time).
 8. Validation Design
 9. AJAX Design: JSON and XML
 10. Interface Design
-11. Testing
-12. Conclusion
+11. Conclusion
 - References
 
 ---
@@ -72,7 +71,7 @@ validation with regular expressions, AJAX data interchange in both JSON and
 XML, PHP on the server side, and a MySQL database of related tables accessed
 through PDO prepared statements. This document describes the requirements,
 design (including UML diagrams), database, validation and AJAX design,
-interface, and the automated testing that verifies the implementation.
+and interface design.
 
 ## 2. Stakeholders
 
@@ -83,7 +82,7 @@ interface, and the automated testing that verifies the implementation.
 | Restaurant staff (cashiers, kitchen, floor staff) | See new orders on the Kitchen Display board and advance them through the kitchen stages, confirm or cancel bookings, keep menu prices/availability/special and table status up to date, and moderate reviews. |
 | Restaurant manager / owner | Accurate revenue and order statistics, a menu that can be changed without editing code, and data that cannot be tampered with from the browser. |
 | Course teaching team (CNC111) | A project that demonstrably applies XHTML, CSS, JavaScript, validation, AJAX (JSON/XML), PHP and a database, with organised code and documentation for the lab discussion. |
-| Development team | Maintainable, well-organised code: separated content/presentation/behaviour, grouped folders, commented files and automated tests. |
+| Development team | Maintainable, well-organised code: separated content/presentation/behaviour, grouped folders and commented files. |
 
 ## 3. Functional Requirements
 
@@ -359,54 +358,9 @@ class, id, descendant, child, adjacent-sibling and attribute selectors,
 - Feedback everywhere: inline field errors, form result lines, and toast
   confirmations for every successful action.
 
-## 11. Testing
-
-Testing is automated and repeatable: `tests/run_tests.sh` starts the
-application on a throwaway database and runs 64 checks (TC1–TC32) against the
-real HTTP endpoints, including parsing the rendered home page as XML to prove
-XHTML well-formedness. The JavaScript was additionally syntax-checked with
-Node.js (`node --check`), and every PHP file passes
-`php -l`. Latest run: **64 passed, 0 failed** (PHP 8.3, SQLite fallback with
-identical tables; the same code paths serve MySQL through PDO).
-
-| ID | Test case | Expected result | Actual |
-|---|---|---|---|
-| TC1 | Home page markup and separation of concerns | 200; well-formed XHTML 1.0 Strict (XML parse); external CSS/JS linked; no inline style/handlers | Pass |
-| TC2 | Menu JSON, category filter, search | 21 items; Burgers filter excludes drinks; search finds Spicy Volcano Burger | Pass |
-| TC3 | Today's Special XML | Well-formed XML; seeded special with story/ingredients; no discount price | Pass |
-| TC4 | Floor-plan tables endpoint | Tables T01–T08 with seats, zones and statuses | Pass |
-| TC5 | Place order (2× Classic Crunch + fries, fake client total sent) | 201; server total 345 EGP; client total ignored | Pass |
-| TC6 | Invalid orders: bad phone, empty cart, bad name/unknown item | Each rejected with 422 and field messages | Pass |
-| TC7 | Reserve table T03 for a future date/time | 201 with reservation ID | Pass |
-| TC8 | Double-book same table/date/time | Rejected with 409 conflict | Pass |
-| TC9 | Guests exceed seats; reservation in the past | Each rejected with 422 | Pass |
-| TC10 | Staff endpoints without login | Dashboard and order list rejected with 401 | Pass |
-| TC11 | Staff login: wrong password, old PIN 1234, correct password | 401, 401, then 200 + session confirmed by api/me.php | Pass |
-| TC12 | Kitchen stages and illegal transition | New→Served rejected 409; New→Frying→Packing→Ready→Served succeeds; revenue 345 | Pass |
-| TC13 | Confirm then cancel reservation | 200; cancelled slot can be booked again | Pass |
-| TC14 | Menu create/update/sold-out/delete incl. story/ingredients; invalid item | CRUD succeeds; sold-out item stays visible with SOLD OUT state; invalid item 422 | Pass |
-| TC15 | Staff table status change | T08 becomes available on the floor plan | Pass |
-| TC16 | Hash-routed pages, flood menu, Fried Chicken category | All pages + Staff Member?/Track/Docs in markup; flood panel + hash router in JS/CSS; story/ingredients for 21 dishes; exactly one special | Pass |
-| TC17 | Favicon, logo, hero and menu photos | Files exist, linked in index.html, served; every menu item photo exists on disk | Pass |
-| TC18 | Pickup order (fake client fee sent) | 201; delivery_fee 0; server total 110; 20-minute estimate | Pass |
-| TC19 | Delivery order to Agami, save address, fake fee/total sent | 201; fee 50 from server zone table; total 195; address + 45–60 min estimate returned | Pass |
-| TC20 | Delivery without address; delivery to unserved area | Each rejected with 422 and field messages | Pass |
-| TC21 | Saved addresses: list by phone, save default, delete ownership, invalid address | Saved at checkout listed with zone fees; delete needs owning phone (404 then 200); invalid address 422 | Pass |
-| TC22 | Staff delivery view and kitchen stages | Tickets show type/address/fee; Ready→Served rejected 409, Ready→Out for Delivery→Served succeeds | Pass |
-| TC23 | Old-schema database migration | Photo/story backfilled; Chicken→Fried Chicken; one special; reviews seeded; pending→New; preview + delivery work without re-import | Pass |
-| TC24 | Guest reviews | Seeded average 4.5; 0 stars accepted; 6 stars and invalid name rejected 422 | Pass |
-| TC25 | Auto table assignment | Preview best-fit T03; 10 chairs combines tables; 16 waitlist; order matches preview; overlap gets T04; 16-chair order 409; existing reservation blocks | Pass |
-| TC26 | Live order tracker | Id+phone shows stages incl. Out for Delivery; wrong phone 404; dine-in shows assigned table, no delivery stage | Pass |
-| TC27 | Staff Make Special | Unauthenticated 401; XML special changes; exactly one special remains | Pass |
-| TC28 | Inline price + sold-out ordering | Price edit 200; sold-out dish visible as SOLD OUT and order rejected 422 | Pass |
-| TC29 | Review moderation | Unauthenticated delete 401; staff delete removes review from public list | Pass |
-| TC30 | Cancel guard + dashboard stats | Cancel New order 200; cancelled terminal 409; dashboard reports active orders + review average | Pass |
-| TC31 | Logout | Session ended; staff endpoints reject with 401 again | Pass |
-| TC32 | XHTML Strict cleanliness, PWA/portable files, hidden dish | No HTML5-only attributes/types or duplicate ids in static markup; manifest/icons/launchers/checklist present; deleted dish in past orders hidden from public menu | Pass |
-
 Portable running: the portable package bundles a Windows PHP runtime; double-click `START-7FC-WINDOWS.bat` (or `start-7fc.sh` / `start-7fc.command`), then open the printed LAN address on a phone on the same Wi-Fi. `START-HERE.txt` gives the 1-minute guide and `REQUIREMENTS-CHECKLIST.md` maps every CNC111 rubric item to its evidence. The page links a web-app manifest (`manifest.webmanifest`, 192/512 icons, theme colour) for Add to Home Screen; no service worker is used, deliberately, so the assessed demo never serves a stale cache. Static markup validates against the XHTML 1.0 Strict DTD; phone keyboards/pickers (tel, date, time, numeric) are applied at runtime by JavaScript progressive enhancement so the static XHTML stays DTD-valid.
 
-## 12. Conclusion
+## 11. Conclusion
 
 The 7FC (7alteta Fried Chicken) web application delivers a complete, working
 restaurant system — welcome screen and hover flood menu, step-by-step
@@ -417,9 +371,8 @@ course: well-formed XHTML separated from external CSS, modular JavaScript, dual
 client/server regex validation with friendly messages, AJAX in both JSON and
 XML, PHP server-side logic with secure sessions and prepared statements, and a
 related MySQL database. The project is organised into clearly grouped,
-commented folders so each part can be explained during the lab discussion, and
-61 automated tests verify that every feature works as documented. Future
-enhancements could include online payment, email/SMS confirmations, and a
+commented folders so each part can be explained during the lab discussion.
+Future enhancements could include online payment, email/SMS confirmations, and a
 loyalty programme, none of which would require restructuring the current
 architecture.
 
