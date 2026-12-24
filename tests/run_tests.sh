@@ -215,7 +215,7 @@ contains '"name":"T08","seats":8,"zone":"VIP Area","status":"available"' || TABL
 [ "$TABLE_STATUS_OK" -eq 1 ]; check "TC15  Staff table status change reflected on floor plan" $?
 
 
-# --- TC16: Gemini-experience pages, hash routing, flood menu, docs page -------
+# --- TC16: pages, hash routing, hover menu, docs page ---
 request GET /index.html
 PAGES_OK=1
 for page in page-welcome page-menu page-reviews page-checkout-type \
