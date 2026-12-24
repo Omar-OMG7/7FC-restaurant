@@ -1,0 +1,9 @@
+# 7FC - 7alteta Fried Chicken (Apache / XAMPP)
+# Works from any subfolder, e.g. http://localhost/7fc-restaurant-php/
+DirectoryIndex index.html
+Options -Indexes
+
+# Never serve the database file or other private data over HTTP.
+<FilesMatch "\.(sqlite|sqlite3|db|log|md)$">
+    Require all denied
+</FilesMatch>
