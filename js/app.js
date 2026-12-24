@@ -1551,7 +1551,6 @@ function bindEvents() {
 
     el("hero-menu").addEventListener("click", function () { openPage("menu"); });
     el("hero-reviews").addEventListener("click", function () { openPage("reviews"); });
-    el("hero-docs").addEventListener("click", function () { openPage("docs"); });
     el("enter-customer").addEventListener("click", function () { openPage("menu"); });
     el("enter-staff").addEventListener("click", function () {
         openPage(state.staffUsername ? "staff" : "staff-login");
