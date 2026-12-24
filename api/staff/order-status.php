@@ -2,7 +2,7 @@
 /**
  * POST api/staff/order-status.php  (staff only)
  * Body (JSON): {order_id, status}
- * Enforces the kitchen workflow in Gemini stage language:
+ * Checks the kitchen stages in order:
  *   New -> Frying -> Packing -> Ready -> Served
  * except delivery orders go Ready -> Out for Delivery -> Served.
  * Cancellation is allowed before Ready. Illegal jumps return 409.
