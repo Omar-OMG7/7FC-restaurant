@@ -1,0 +1,2 @@
+# Server-side includes are loaded by the API, never requested directly.
+Require all denied
