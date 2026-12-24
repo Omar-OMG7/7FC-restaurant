@@ -8,9 +8,8 @@
  *           address_id? OR address {label, area, street, building, floor?,
  *           apartment?, landmark?} (delivery), save_address?,
  *           items: [{menu_item_id, quantity}, ...]}
- *          Subtotal AND delivery fee are computed HERE (database prices +
- *          the zone fee table in includes/delivery.php) - totals or fees
- *          sent by the client are never trusted. Responds 201 with the
+ *          The subtotal and delivery fee are calculated here from the
+ *          database prices and includes/delivery.php. Returns 201 with the
  *          order id, breakdown, address snapshot and time estimate.
  *   GET  - staff only: every order with its line items, newest first.
  */
