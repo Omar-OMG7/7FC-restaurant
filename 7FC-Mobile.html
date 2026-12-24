@@ -13,7 +13,7 @@
       * lowercase element and attribute names, quoted attribute values
       * every element properly closed (including <br /> and <input ... />)
       * correct nesting, one root element
-    Separation of concerns (graded):
+    The files are separated like this:
       * content      -> this XHTML file only
       * presentation -> css/style.css   (external, no inline styles)
       * behaviour    -> js/validation.js and js/app.js (external files,
@@ -28,9 +28,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>7FC - 7alteta Fried Chicken (Mobile Offline Demo)</title>
     <!-- Favicon: the 7alteta logo (transparent background) in the browser tab -->
-    <!-- Phone / installable web app (PWA-lite): manifest + theme colour.
-         No service worker on purpose: the assessed demo must always load
-         the freshest code and data, never a stale cache. -->
+    <!-- Manifest and theme colour for phones (Add to Home Screen).
+         We did not add a service worker, so the browser always loads
+         the newest files. -->
     <meta name="theme-color" content="#7f1d1d" />
     <link rel="icon" type="image/png" href="data:image/png;base64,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" />
     <link rel="apple-touch-icon" href="data:image/png;base64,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" />
@@ -43,20 +43,17 @@
    7FC Restaurant Web Application - js/theme.js
    --------------------------------------------------------------------------
    Dark / light mode. This file is loaded in <head> WITHOUT defer, so it
-   runs before the body is rendered and sets data-theme on <html> first -
-   that avoids a flash of the wrong theme while keeping all JavaScript in
-   external files (no inline script block, per the XHTML separation rule).
+   runs before the body is shown and sets data-theme on <html> first,
+   so the page does not flash in the wrong theme.
 
-   Choice order: the visitor's saved choice (localStorage "7fc-theme")
-   wins; otherwise the operating-system preference
-   (prefers-color-scheme) decides. The header toggle in js/app.js calls
+   The saved choice (localStorage "7fc-theme") is used first. If there
+   is no saved choice, the device setting (prefers-color-scheme) is used. The header toggle in js/app.js calls
    window.SevenFCTheme.toggleTheme(), which flips and saves the choice.
    ========================================================================== */
 
 "use strict";
 
-/* Pure decision function (unit-checked under Node in the test suite):
-   a valid stored choice wins, else follow the OS dark preference. */
+/* Decide the theme: saved choice first, otherwise the device setting. */
 function resolveTheme(storedTheme, prefersDark) {
     if (storedTheme === "dark" || storedTheme === "light") {
         return storedTheme;
@@ -1191,12 +1188,8 @@ ul {
     }
 }
 
-/* ==========================================================================
-   Visual upgrade: photography, logo, glass header, delivery checkout.
-   Food photos and the logo live in images/ so the site works offline.
-   ========================================================================== */
-
-/* Glass sticky navbar with the round 7alteta logo */
+/* Header with photo background colour and the round 7alteta logo.
+   Photos and the logo are in images/, so the site works offline. */
 #site-header {
     background-color: rgba(127, 29, 29, 0.92);
     backdrop-filter: blur(8px);
@@ -1517,13 +1510,9 @@ ul {
     }
 }
 
-/* ==========================================================================
-   Gemini-experience merge: white header, hash-routed pages, directional
-   white "flood panel" hover menu, reviews, split checkout steps, auto
-   table assignment preview, live tracker and Kitchen Display board.
-   These rules intentionally come last so they blend over the earlier
-   photo-hero styling without hiding the staff entry card text.
-   ========================================================================== */
+/* Later rules: white header, hash-routed pages, hover menu panel,
+   reviews, checkout steps, table preview, tracker and Kitchen Display.
+   These rules come after the earlier ones, so they override them. */
 
 html,
 body {
@@ -1537,7 +1526,7 @@ a:focus-visible,
     outline-offset: 2px;
 }
 
-/* ---------- White sticky header (Gemini) with distinct staff entry ------ */
+/* ---------- White sticky header with staff button ---------- */
 #site-header {
     background-color: rgba(255, 255, 255, 0.97);
     color: #7f1d1d;
@@ -1745,7 +1734,7 @@ a:focus-visible,
     cursor: not-allowed;
 }
 
-/* ---------- Menu flood-panel hover experience --------------------------- */
+/* ---------- Menu hover panel ---------- */
 /* Two columns on desktop so each card has a neighbour to flood over:
    even cards flood right, odd cards flood left, always inside the page. */
 .menu-grid {
@@ -1817,7 +1806,7 @@ a:focus-visible,
     cursor: not-allowed;
 }
 
-/* The directional white panel that "floods" out beside the hovered dish. */
+/* The white panel that opens beside the dish on hover. */
 .flood-panel {
     position: absolute;
     top: 1.1em;
@@ -2334,15 +2323,11 @@ input[type="text"].inline-price {
     }
 }
 
-/* ==========================================================================
-   Dark / light mode + original flood-hover rebuild (final cascade layer)
-   --------------------------------------------------------------------------
-   Colours live in CSS variables. js/theme.js sets data-theme="light" or
-   "dark" on <html> before the body renders (saved choice first, else the
-   OS prefers-color-scheme), and the header toggle flips + saves it.
-   Light = clean white / red / gold. Dark = deep charcoal-maroon surfaces,
-   warm cream text, red/gold accents. Photos are unchanged in both.
-   ========================================================================== */
+/* Dark and light mode.
+   Colours are CSS variables. js/theme.js sets data-theme="light" or
+   "dark" on <html> before the page is shown. The saved choice is used
+   first, otherwise the device setting. The header toggle changes the
+   theme and saves it. */
 
 :root {
     --bg: #fff8f0;
@@ -2537,12 +2522,10 @@ html[data-theme="dark"] .form-result-error, html[data-theme="dark"] .field-error
 html[data-theme="dark"] .stat-card .stat-value { color: #fbbf24; }
 html[data-theme="dark"] .total-row strong, html[data-theme="dark"] #cart-total { color: #fca5a5; }
 
-/* ---------- Menu card + flood panel: the original Gemini concept -------
-   Simple card: photo (16/10, zooms to 1.1 on hover) + name/price/Add row.
-   On hover a 250px panel floods out sideways from the card edge, growing
-   from that edge (transform-origin), 0.28s ease, transform/opacity only.
-   The panel never takes pointer events, so it cannot flicker, and the
-   card itself does not move or scale - only the photo zooms. */
+/* Menu card and hover panel.
+   The card is a photo with the name, price and Add button under it.
+   On hover, a 250px panel opens beside the card with the story and
+   ingredients. The card does not move; only the photo zooms a little. */
 .menu-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.4em;
@@ -2714,20 +2697,10 @@ html[data-theme="dark"] .flood-panel .flood-cta { color: #fca5a5; }
     }
 }
 
-/* ==========================================================================
-   Theme contrast repair (final cascade layer)
-   --------------------------------------------------------------------------
-   Screenshot QA in both themes found: a white square behind the header
-   logo, a maroon light-mode header (the Gemini original is clean white),
-   an invisible hero outline button in light mode, dark-red choice-card
-   titles on dark cards, white nav pills in dark mode, and several muted /
-   badge / form colours below readable contrast in one theme or the other.
-   This layer redefines the palette variables and re-points every
-   component at them, so each text/background pair is readable in BOTH
-   themes. Fixed colours remain only where they sit on a fixed background
-   in both themes (white text on red buttons, hero photo overlay, status
-   badges with their own paired background).
-   ========================================================================== */
+/* Theme colours.
+   These variables are used by the header, cards, forms and buttons so
+   the text stays readable in both light and dark mode. Some colours
+   stay fixed, for example white text on the red buttons. */
 
 :root {
     --bg: #fff8f0;
@@ -2829,7 +2802,7 @@ html, body {
     color: var(--gold-text);
 }
 
-/* ---------- Header: white in light (Gemini), charcoal-maroon in dark ---- */
+/* ---------- Header colours in light and dark mode ---------- */
 #site-header {
     background-color: var(--header-bg);
     color: var(--header-text);
@@ -3374,9 +3347,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     .logo-img { width: 40px; height: 40px; }
 }
 
-/* Containers the first theme pass missed (found in screenshot QA):
-   staff panel and cart lines kept white backgrounds in dark mode, and an
-   earlier !important flood-CTA colour beat the dark-theme override. */
+/* Staff panel and cart lines use the theme background colour. */
 .staff-panel, .cart-line, .cart-breakdown {
     background-color: var(--surface);
     color: var(--text);
@@ -3397,15 +3368,9 @@ html[data-theme="dark"] .flood-panel .flood-cta { color: #fca5a5 !important; }
 
 .stat-card .stat-label, .record-meta, .record-items { color: var(--muted); }
 
-/* ==========================================================================
-   Phone finalisation layer (portable + mobile QA at 360/390/430px)
-   --------------------------------------------------------------------------
-   Screenshot QA found no horizontal overflow, but nav pills, buttons and
-   inputs were 31-39px tall - too small to tap comfortably. Every
-   interactive control now has a >= 44px touch target, phone form inputs
-   keep a 16px font (stops iOS focus zoom), and fixed elements respect
-   the phone safe-area insets.
-   ========================================================================== */
+/* Phone sizes.
+   Buttons and inputs are at least 44px tall so they are easy to tap.
+   Form inputs use a 16px font so iPhones do not zoom in on focus. */
 
 button, .pill, .nav-button, .theme-toggle, .star-val,
 .primary-button, .secondary-button, .outline-button, .action-button,
@@ -3487,10 +3452,9 @@ input[type="number"].inline-price, input[type="text"].inline-price {
    CLIENT-SIDE validation (CNC111: validate with JavaScript AND on the
    server; use regular expressions; give clear, friendly messages).
 
-   Every validator is a reusable function that takes parameters and returns
-   a result object: { valid: boolean, message: string }.
-   The rules mirror includes/validation.php exactly, so both sides agree.
-   This file has no DOM dependencies, which keeps it modular and testable.
+   Each validator is a function that takes the value and returns
+   { valid: boolean, message: string }.
+   The same rules are used in includes/validation.php on the server.
    ========================================================================== */
 
 "use strict";
@@ -4977,9 +4941,8 @@ window.__7FC_IMAGES__ = {"images/menu/classic-crunch-burger.jpg": "data:image/jp
 
    Client-side validation lives in js/validation.js and runs before every
    submission; the PHP endpoints repeat the same checks server-side.
-   All server data inserted into the page is escaped (escapeHtml) - the
-   Gemini version's unescaped innerHTML / localStorage state is NOT kept:
-   the database is the single source of truth.
+   Data from the server is escaped with escapeHtml before it is put on
+   the page. Orders and menu data come from the database.
    ========================================================================== */
 
 "use strict";
@@ -5038,7 +5001,7 @@ function formatPrice(amount) {
     return "EGP " + Number(amount).toFixed(2);
 }
 
-/* Dish photo URL with a cache-busting version, so replaced photos are
+/* Dish photo URL with a version number, so replaced photos are
    not hidden behind the browser cache of the old file. */
 function dishImageUrl(image) {
     var path = image || "images/menu/classic-crunch-burger.jpg";
@@ -5295,14 +5258,12 @@ function loadMenu() {
 }
 
 /*
- * Render menu cards with the directional white "flood panel": hovering
- * (or keyboard-focusing) a dish enlarges its photo and floods a white
- * panel out to the side - alternating flood-right / flood-left by
- * position, like the Gemini version - showing the dish's story, its
- * ingredients and "Click to add to cart". Clicking the card adds it;
- * an explicit Add button is kept for touch/accessibility. Sold-out
+ * Show the menu cards. On hover, a white panel opens beside the dish
+ * (to the right or left, depending on the card position) with the
+ * story, ingredients and "Click to add to cart". Clicking the card
+ * adds it. There is also an Add button for touch screens. Sold-out
  * dishes show a SOLD OUT badge and cannot be added. On small screens
- * the panel becomes a static block under the card (see css/style.css).
+ * the panel is shown under the card (see css/style.css).
  */
 function renderMenu(items) {
     if (items.length === 0) {
@@ -7514,14 +7475,14 @@ document.addEventListener("DOMContentLoaded", init);
                         <li><strong>Sequence:</strong> Browser -&gt; AJAX JSON/XML -&gt; PHP API -&gt; validation -&gt; PDO prepared statements -&gt; MySQL -&gt; JSON response -&gt; DOM update.</li>
                         <li><strong>ERD:</strong> orders 1-N order_items N-1 menu_items; orders N-1 customer_addresses; orders/reservations N-1 restaurant_tables.</li>
                     </ul>
-                    <p>The full PDF documentation (cover sheet, requirements, UML diagrams, ERD, API and testing) is in the assessed PHP/MySQL package. This Mobile Offline Demo simulates the server in your browser so the whole app runs on your phone with no laptop and no internet; demo data is saved on this phone (see "Reset demo data" in the footer).</p>
+                    <p><a href="docs/7FC_Project_Documentation.pdf">Open the full PDF documentation</a> (cover sheet, requirements, UML diagrams and ERD).</p>
                 </div>
                 <div class="card-panel">
                     <h3>Requirements Coverage</h3>
                     <ul class="docs-list">
                         <li>Welcome screen with top-right <strong>Staff Member?</strong> entry and hash-routed pages</li>
-                        <li>Directional flood-panel hover menu cards with story + ingredients, click to add, SOLD OUT badges; dark / light mode toggle</li>
-                        <li>Staff-controlled Today&#8217;s Special (exactly one), served as XML and parsed with DOMParser</li>
+                        <li>Menu cards with a hover panel showing the story and ingredients, click to add, SOLD OUT badges; dark / light mode toggle</li>
+                        <li>Today&#8217;s Special chosen by staff (only one at a time), sent as XML and parsed with DOMParser</li>
                         <li>Amazon-style cart stepper (minus becomes delete at quantity 1)</li>
                         <li>Split checkout: Delivery (saved addresses + zone fees), Dine-In (auto table assignment with live preview), Pickup</li>
                         <li>0-5 star guest reviews with average rating and staff moderation</li>
@@ -7533,7 +7494,7 @@ document.addEventListener("DOMContentLoaded", init);
         </div>
     </div>
 
-    <!-- Floating cart button, always within thumb reach.
+    <!-- Floating cart button for phones.
          Wrapped in a div: XHTML 1.0 Strict does not allow a bare
          button as a direct child of body. -->
     <div>

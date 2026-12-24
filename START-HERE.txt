@@ -1,10 +1,10 @@
 =========================================================================
  7FC - 7alteta Fried Chicken
  CNC111 Network and Web Programming Project (Phase I & Phase II)
- START HERE - read this first (1 minute)
+ START HERE
 =========================================================================
 
-STAFF LOGIN (for the demo/discussion)
+STAFF LOGIN
     Username: admin
     Password: 7fc-admin-2026
 
@@ -22,7 +22,7 @@ STAFF LOGIN (for the demo/discussion)
    Press Ctrl+C in that window to stop the server.
 
 The portable version uses a bundled PHP runtime (Windows) and a SQLite
-database file in the data/ folder, so your orders travel with the folder.
+database file in the data/ folder, in that folder.
 No internet connection is needed - every photo and file is local.
 
 -------------------------------------------------------------------------
@@ -35,11 +35,11 @@ No internet connection is needed - every photo and file is local.
    in the phone browser.
 4. If Windows Firewall asks, click "Allow access" - otherwise the
    phone cannot reach the computer.
-Tip: use the browser menu "Add to Home screen" - the site has an app
-icon (7alteta logo) and opens full-screen like an app.
+You can also use "Add to Home screen" in the browser menu to put the
+7alteta icon on your phone home screen.
 
 -------------------------------------------------------------------------
- OPTION 2 - XAMPP + MySQL (the assessed course setup)
+ OPTION 2 - XAMPP + MySQL
 -------------------------------------------------------------------------
 1. Install XAMPP, start Apache and MySQL in the control panel.
 2. Copy the app folder into C:\xampp\htdocs\ (e.g. htdocs\7fc-restaurant-php).
@@ -51,25 +51,8 @@ icon (7alteta logo) and opens full-screen like an app.
 4. Open http://localhost/7fc-restaurant-php/ in your browser.
 
 Updating an existing copy? Replace the folder, press Ctrl+F5 in the
-browser, and do NOT re-import schema.sql - the app migrates your
-existing database in place and keeps your orders.
-
--------------------------------------------------------------------------
- SUBMISSION CHECKLIST (from the CNC111 cover sheet)
--------------------------------------------------------------------------
-[ ] Print 1 copy of the cover sheet and attach it to a printed copy of
-    the project documentation (docs/7FC_Project_Documentation.pdf).
-[ ] Fill in the cover sheet team table: student IDs and full names in
-    English, ordered by ID (typed, not handwritten), and make sure
-    every student ID is correct. Attendance signatures are handwritten
-    on the day; the TA signs the Teaching-Assistant's Signature line.
-[ ] Submit a CD with softcopies of ALL documents + the project
-    implementation, OR put the QR code on the first page linking to
-    the materials uploaded to GitHub (placeholder box is on page 1).
-[ ] Attend the discussion on time in your lab - late students lose
-    grades and no projects are evaluated after the period.
-[ ] REQUIREMENTS-CHECKLIST.md maps every assessment item to where it
-    is satisfied in the code - handy for questions in the discussion.
+browser, and do NOT re-import schema.sql - the app updates your
+existing database and keeps your orders.
 
 -------------------------------------------------------------------------
  TROUBLESHOOTING
@@ -88,8 +71,7 @@ existing database in place and keeps your orders.
 - Old design / old favicon still showing:
   Hard-refresh with Ctrl+F5; for the tab icon, close and reopen the tab.
 - Menu photos look old:
-  Ctrl+F5 - dish photos are cache-busted, a hard refresh forces them.
+  Ctrl+F5 to load the newest photos.
 - Staff login rejected:
-  Username admin, password 7fc-admin-2026 (no PIN - the old 1234 PIN
-  from early drafts does not work, on purpose).
+  Username admin, password 7fc-admin-2026.
 =========================================================================

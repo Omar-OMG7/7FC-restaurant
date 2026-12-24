@@ -8,7 +8,7 @@
       * lowercase element and attribute names, quoted attribute values
       * every element properly closed (including <br /> and <input ... />)
       * correct nesting, one root element
-    Separation of concerns (graded):
+    The files are separated like this:
       * content      -> this XHTML file only
       * presentation -> css/style.css   (external, no inline styles)
       * behaviour    -> js/validation.js and js/app.js (external files,
@@ -27,9 +27,9 @@
     <link rel="icon" type="image/png" href="images/favicon-32x32.png?v=4" />
     <link rel="icon" type="image/png" href="images/favicon-16x16.png?v=4" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=4" />
-    <!-- Phone / installable web app (PWA-lite): manifest + theme colour.
-         No service worker on purpose: the assessed demo must always load
-         the freshest code and data, never a stale cache. -->
+    <!-- Manifest and theme colour for phones (Add to Home Screen).
+         We did not add a service worker, so the browser always loads
+         the newest files. -->
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#7f1d1d" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -655,14 +655,14 @@
                         <li><strong>Sequence:</strong> Browser -&gt; AJAX JSON/XML -&gt; PHP API -&gt; validation -&gt; PDO prepared statements -&gt; MySQL -&gt; JSON response -&gt; DOM update.</li>
                         <li><strong>ERD:</strong> orders 1-N order_items N-1 menu_items; orders N-1 customer_addresses; orders/reservations N-1 restaurant_tables.</li>
                     </ul>
-                    <p><a href="docs/7FC_Project_Documentation.pdf">Open the full PDF documentation</a> (cover sheet, requirements, UML diagrams, ERD, API and testing).</p>
+                    <p><a href="docs/7FC_Project_Documentation.pdf">Open the full PDF documentation</a> (cover sheet, requirements, UML diagrams and ERD).</p>
                 </div>
                 <div class="card-panel">
                     <h3>Requirements Coverage</h3>
                     <ul class="docs-list">
                         <li>Welcome screen with top-right <strong>Staff Member?</strong> entry and hash-routed pages</li>
-                        <li>Directional flood-panel hover menu cards with story + ingredients, click to add, SOLD OUT badges; dark / light mode toggle</li>
-                        <li>Staff-controlled Today&#8217;s Special (exactly one), served as XML and parsed with DOMParser</li>
+                        <li>Menu cards with a hover panel showing the story and ingredients, click to add, SOLD OUT badges; dark / light mode toggle</li>
+                        <li>Today&#8217;s Special chosen by staff (only one at a time), sent as XML and parsed with DOMParser</li>
                         <li>Amazon-style cart stepper (minus becomes delete at quantity 1)</li>
                         <li>Split checkout: Delivery (saved addresses + zone fees), Dine-In (auto table assignment with live preview), Pickup</li>
                         <li>0-5 star guest reviews with average rating and staff moderation</li>
@@ -674,7 +674,7 @@
         </div>
     </div>
 
-    <!-- Floating cart button, always within thumb reach.
+    <!-- Floating cart button for phones.
          Wrapped in a div: XHTML 1.0 Strict does not allow a bare
          button as a direct child of body. -->
     <div>
